@@ -382,6 +382,66 @@
         </div>
       </div>
 
+      <!-- Original Courses (Hindi-Sanskrit Batch Selector - v8) -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <div class="text-xs font-extrabold text-indigo-950 flex items-center gap-1.5">
+            <i data-lucide="graduation-cap" class="w-4 h-4 text-amber-600"></i> Saraswati Courses (Choose Batch)
+          </div>
+          <span id="activeCourseBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">Saraswati 2.0</span>
+        </div>
+        <div id="coursesBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- Teacher Preference & Long Lecture Part / Live Filter (v8) -->
+      <div class="card-soft rounded-2xl p-3 space-y-2.5 border-indigo-100">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label for="teacherSelect" class="block text-[10px] font-bold uppercase text-stone-500 mb-1">Preferred Teacher (Multiple Top Sir/Ma’am)</label>
+            <select id="teacherSelect" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-semibold">
+              <option value="">All Top Teachers (Mixed 10 Options)</option>
+              <option value="Physics Wallah Alakh Pandey">Physics Wallah (Alakh Pandey / PW)</option>
+              <option value="Magnet Brains">Magnet Brains (Full Detailed)</option>
+              <option value="LearnoHub">LearnoHub (Roshni Ma’am)</option>
+              <option value="Dear Sir">Dear Sir (Maths / English)</option>
+              <option value="Bharat Panchal">Bharat Panchal (Chemistry)</option>
+              <option value="Garima Goel">Garima Goel (Biology)</option>
+              <option value="Shobhit Nirwan">Shobhit Nirwan (Class 9–10)</option>
+              <option value="Digraj Singh Rajput">Digraj Singh Rajput (SST)</option>
+              <option value="Vedantu">Vedantu (JEE / NEET / Boards)</option>
+              <option value="Unacademy">Unacademy (Top Educators)</option>
+              <option value="UP Board Hindi Medium">UP Board Hindi Medium Classes</option>
+            </select>
+          </div>
+          <div>
+            <label for="partModeSelect" class="block text-[10px] font-bold uppercase text-stone-500 mb-1">Video Length / Part (NO Shorts)</label>
+            <select id="partModeSelect" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-semibold">
+              <option value="long">Full Long Lecture (1–2.5 Hrs, No Shorts)</option>
+              <option value="part1">Part 1 (Detailed Chapter Start)</option>
+              <option value="part2">Part 2 (Continued Lecture)</option>
+              <option value="part3">Part 3 (Final & Numericals)</option>
+              <option value="oneshot">Complete One-Shot (2+ Hrs)</option>
+              <option value="live">LIVE Classes Now</option>
+            </select>
+          </div>
+        </div>
+        <div class="text-[10px] text-emerald-700 font-semibold flex items-center gap-1">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Shorts automatically blocked • Returns up to 10 long lecture choices from top teachers.
+        </div>
+      </div>
+
+      <!-- 10 Long Lecture Options Panel (shown when user clicks Watch / 10 Options on any chapter) -->
+      <div id="multiVideoPanel" class="hidden card-soft rounded-2xl p-3.5 space-y-2.5 border-amber-300 bg-amber-50/40">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-indigo-950 truncate" id="multiVideoTitle">Top Long Lectures</div>
+            <div class="text-[10px] text-stone-600" id="multiVideoSub">Select your preferred teacher & tap Play Here</div>
+          </div>
+          <button type="button" id="closeMultiVideoBtn" class="text-[11px] font-bold text-rose-600 shrink-0 hover:underline">Close</button>
+        </div>
+        <div id="multiVideoList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+      </div>
+
       <!-- Subject Filter Pills -->
       <div id="subjectFilterBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 
@@ -745,6 +805,9 @@
         savedVideos: [],
         mistakes: [],
         aiMode: 'tutor',
+        activeCourse: 'saraswati_2',
+        preferredTeacher: '',
+        partMode: 'long',
         rescueExamDate: '',
         testHistory: [],
         dailyScore: 0,
@@ -1231,7 +1294,7 @@
               ${watched ? '✓ Watched' : 'Mark Done'}
             </button>
             <a href="${url}" target="_blank" rel="noopener noreferrer" data-autoplay-query="${escapeHtml(lec.query(cls, board))}" data-autoplay-label="${escapeHtml(`${lec.subject}: ${lec.title}`)}" class="auto-watch-btn px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm">
-              <i data-lucide="play" class="w-3.5 h-3.5"></i> Watch
+              <i data-lucide="play" class="w-3.5 h-3.5"></i> Watch (10)
             </a>
           </div>
         </div>
@@ -2321,6 +2384,195 @@ Made by Ansh Kumar Sinha`;
       });
       showToast(`${maxMarks}-Mark Paper Pattern Ready!`);
     });
+
+
+    // ---------- v8: SARASWATI HINDI-SANSKRIT COURSES & LONG-ONLY 10-TEACHER LECTURES ----------
+    const SARASWATI_COURSES = [
+      { id: 'saraswati_prarambh', name: 'Saraswati Prarambh', sanskrit: 'प्रारंभ', clsHint: '6–8', tag: 'Foundation' },
+      { id: 'saraswati_vidya', name: 'Saraswati Vidya', sanskrit: 'विद्या', clsHint: '9–10', tag: 'Board Excellence' },
+      { id: 'saraswati_2', name: 'Saraswati 2.0', sanskrit: 'द्वितीय', clsHint: '11–12', tag: 'All-in-One' },
+      { id: 'saraswati_shikhar', name: 'Saraswati Shikhar', sanskrit: 'शिखर', clsHint: 'JEE PCM', tag: 'PCM + JEE' },
+      { id: 'saraswati_arogya', name: 'Saraswati Arogya', sanskrit: 'आरोग्य', clsHint: 'NEET PCB', tag: 'PCB + NEET' },
+      { id: 'saraswati_prayas', name: 'Saraswati Prayas', sanskrit: 'प्रयास', clsHint: 'Live/Rev', tag: 'Pre-Board & Live' }
+    ];
+
+    function renderCoursesBar() {
+      const bar = document.getElementById('coursesBar');
+      const badge = document.getElementById('activeCourseBadge');
+      if (!bar || !badge) return;
+      const activeObj = SARASWATI_COURSES.find(c => c.id === state.activeCourse) || SARASWATI_COURSES[2];
+      badge.textContent = activeObj.name;
+      bar.innerHTML = SARASWATI_COURSES.map(c => {
+        const active = c.id === state.activeCourse;
+        return `
+          <button type="button" data-course-id="${c.id}" class="course-pill shrink-0 text-left px-3 py-2 rounded-2xl border transition ${active ? 'bg-indigo-900 text-white border-indigo-900 shadow-md' : 'bg-white text-indigo-950 border-stone-200 hover:border-indigo-300'}">
+            <div class="text-xs font-extrabold leading-tight">${escapeHtml(c.name)}</div>
+            <div class="text-[10px] ${active ? 'text-amber-200' : 'text-stone-500'} mt-0.5">${escapeHtml(c.sanskrit)} • ${escapeHtml(c.clsHint)}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function buildSmartLongQuery(baseQuery) {
+      const teacher = (state.preferredTeacher || '').trim();
+      const mode = state.partMode || 'long';
+      const activeObj = SARASWATI_COURSES.find(c => c.id === state.activeCourse);
+      let extra = '';
+      if (activeObj && activeObj.id === 'saraswati_shikhar') extra += ' JEE';
+      if (activeObj && activeObj.id === 'saraswati_arogya') extra += ' NEET';
+      if (mode === 'part1') extra += ' Part 1 full lecture';
+      else if (mode === 'part2') extra += ' Part 2 full lecture';
+      else if (mode === 'part3') extra += ' Part 3 full lecture';
+      else if (mode === 'oneshot') extra += ' full chapter one shot 2 hours';
+      else if (mode === 'live') extra += ' live class';
+      else extra += ' detailed full lecture 1 hour';
+      if (teacher) extra += ` ${teacher}`;
+      return `${baseQuery}${extra} -shorts`.trim();
+    }
+
+    // Override autoPlayQueryInApp to fetch 10 LONG videos (>20 min, NO Shorts!) from multiple top teachers
+    async function fetchAndShow10LongLectures(baseQuery, label, fallbackUrl) {
+      if (currentView !== 'lectures') switchView('lectures');
+      const smartQuery = buildSmartLongQuery(baseQuery);
+      const mode = state.partMode || 'long';
+      const longFallback = `https://www.youtube.com/results?search_query=${encodeURIComponent(smartQuery)}&sp=EgIYAg%253D%253D`;
+
+      if (!state.ytApiKey) {
+        window.open(longFallback, '_blank', 'noopener,noreferrer');
+        showToast('YT Key save karein taaki 10 long lectures app ke andar dikhein (No Shorts!)');
+        return;
+      }
+
+      const panel = document.getElementById('multiVideoPanel');
+      const listEl = document.getElementById('multiVideoList');
+      document.getElementById('multiVideoTitle').textContent = `${label} — Top Long Lectures`;
+      document.getElementById('multiVideoSub').textContent = mode === 'live'
+        ? 'Searching LIVE classes right now...'
+        : 'Filtering ONLY long videos (>20 min, NO Shorts) from multiple teachers...';
+      panel.classList.remove('hidden');
+      listEl.innerHTML = `<div class="text-xs text-stone-500 py-3 text-center">Loading up to 10 top teacher lectures...</div>`;
+      panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      try {
+        // videoDuration=long strictly filters out Shorts & short clips (>20 min only!)
+        const durationOrLive = mode === 'live' ? 'eventType=live' : 'videoDuration=long';
+        const apiUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&${durationOrLive}&order=relevance&maxResults=10&q=${encodeURIComponent(smartQuery)}&key=${encodeURIComponent(state.ytApiKey)}`;
+        const resp = await fetch(apiUrl);
+        const data = await resp.json();
+        const items = (data && Array.isArray(data.items)) ? data.items : [];
+
+        if (!items.length) {
+          listEl.innerHTML = `<div class="text-xs text-stone-600 p-3 bg-white rounded-xl border border-amber-200">
+            Is filter mein direct result nahi mila. <a href="${longFallback}" target="_blank" rel="noopener noreferrer" class="font-bold text-rose-600 underline">Long lectures YouTube par kholein</a> ya Teacher filter badlein.
+          </div>`;
+          return;
+        }
+
+        document.getElementById('multiVideoSub').textContent = `${items.length} ${mode === 'live' ? 'LIVE' : 'Long (>20m)'} lectures found • Tap any teacher to play inside app!`;
+        listEl.innerHTML = items.map((it, idx) => {
+          const vid = it.id && it.id.videoId;
+          const sn = it.snippet || {};
+          const title = sn.title || 'Full Lecture';
+          const channel = sn.channelTitle || 'Top Educator';
+          const thumb = (sn.thumbnails && sn.thumbnails.medium && sn.thumbnails.medium.url) || '';
+          const isLive = sn.liveBroadcastContent === 'live';
+          if (!vid) return '';
+          return `
+            <div class="bg-white rounded-xl p-2.5 border border-stone-200 flex items-center gap-2.5">
+              ${thumb ? `<img src="${escapeHtml(thumb)}" alt="" class="w-20 h-12 rounded-lg object-cover shrink-0 bg-slate-200" />` : ''}
+              <div class="min-w-0 flex-1">
+                <div class="text-[11px] font-bold text-indigo-950 line-clamp-2 leading-snug">${idx + 1}. ${escapeHtml(title)}</div>
+                <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
+                  <span class="text-[10px] font-semibold text-amber-800 truncate">${escapeHtml(channel)}</span>
+                  <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full ${isLive ? 'bg-rose-600 text-white' : 'bg-emerald-100 text-emerald-800'}">${isLive ? 'LIVE' : 'LONG'}</span>
+                </div>
+              </div>
+              <button type="button" data-play-vid="${escapeHtml(vid)}" data-play-title="${escapeHtml(channel + ' — ' + title.slice(0, 36))}" class="multi-play-btn px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold shrink-0">
+                ▶ Play
+              </button>
+            </div>
+          `;
+        }).join('');
+      } catch {
+        listEl.innerHTML = `<div class="text-xs text-rose-700 p-3 bg-white rounded-xl border border-rose-200">API quota/network error. <a href="${longFallback}" target="_blank" rel="noopener noreferrer" class="underline font-bold">Open Long Search</a></div>`;
+      }
+    }
+
+    // Wire v8 controls
+    const origTeacherSel = document.getElementById('teacherSelect');
+    const origPartSel = document.getElementById('partModeSelect');
+    if (origTeacherSel) {
+      origTeacherSel.value = state.preferredTeacher || '';
+      origTeacherSel.addEventListener('change', () => {
+        state.preferredTeacher = origTeacherSel.value;
+        saveState();
+        showToast(state.preferredTeacher ? `Teacher: ${state.preferredTeacher}` : 'All Top Teachers selected');
+      });
+    }
+    if (origPartSel) {
+      origPartSel.value = state.partMode || 'long';
+      origPartSel.addEventListener('change', () => {
+        state.partMode = origPartSel.value;
+        saveState();
+        showToast(`Filter: ${origPartSel.options[origPartSel.selectedIndex].text}`);
+      });
+    }
+
+    document.getElementById('closeMultiVideoBtn').addEventListener('click', () => {
+      document.getElementById('multiVideoPanel').classList.add('hidden');
+    });
+
+    document.addEventListener('click', (e) => {
+      const courseBtn = e.target.closest('[data-course-id]');
+      if (courseBtn) {
+        state.activeCourse = courseBtn.dataset.courseId;
+        if (state.activeCourse === 'saraswati_prarambh' && Number(state.profile.cls) > 8) {
+          state.profile.cls = '8';
+        } else if (state.activeCourse === 'saraswati_vidya' && (Number(state.profile.cls) < 9 || Number(state.profile.cls) > 10)) {
+          state.profile.cls = '10';
+        } else if (state.activeCourse === 'saraswati_shikhar') {
+          state.profile.cls = '11';
+          state.profile.stream = 'PCM';
+        } else if (state.activeCourse === 'saraswati_arogya') {
+          state.profile.cls = '11';
+          state.profile.stream = 'PCB';
+        } else if (state.activeCourse === 'saraswati_2' && Number(state.profile.cls) < 11) {
+          state.profile.cls = '11';
+        }
+        saveState();
+        renderCoursesBar();
+        renderHome();
+        renderLectures();
+        const cname = (SARASWATI_COURSES.find(c => c.id === state.activeCourse) || {}).name || 'Course';
+        showToast(`${cname} activated!`);
+        return;
+      }
+
+      const multiPlay = e.target.closest('.multi-play-btn');
+      if (multiPlay) {
+        const vid = multiPlay.dataset.playVid;
+        const lbl = multiPlay.dataset.playTitle || 'Long Lecture';
+        openInAppYt({
+          id: vid,
+          embedUrl: `https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0`,
+          rawUrl: `https://youtu.be/${vid}`,
+          label: lbl
+        });
+        document.getElementById('inAppYtPlayerWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast('Playing long lecture inside app!');
+        return;
+      }
+
+      // Intercept chapter Watch button to show 10 long teacher options instead of single video!
+      const autoBtn = e.target.closest('.auto-watch-btn');
+      if (autoBtn && state.ytApiKey) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        fetchAndShow10LongLectures(autoBtn.dataset.autoplayQuery, autoBtn.dataset.autoplayLabel || 'Chapter', autoBtn.href);
+      }
+    }, true);
+
+    renderCoursesBar();
 
     // ---------- INIT ----------
     renderHome();

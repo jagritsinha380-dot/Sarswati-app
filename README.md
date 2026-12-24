@@ -1,9 +1,10 @@
-# Saraswati: Goddess of Education (v7 — Complete Board Edition)
+# Saraswati 2.0: Goddess of Education (v8 — Multi-Teacher Long Lectures Edition)
 
 **Made by Ansh Kumar Sinha**  
 © 2026 Ansh Kumar Sinha — Free Learning App for Class 6–12 (PCM/PCB), CBSE, UP Board & ICSE.
 
-## नए अपडेट्स (v7)
-- **Rotate / Landscape Mode:** इन-ऐप YouTube प्लेयर में **Rotate** बटन जोड़ा गया है ताकि वीडियो फुल हॉरिजॉन्टल (लैंडस्केप) व्यू में देखी जा सके।
-- **1–3 Hour Mock Test & Pre-Board Timer:** 1 घंटा (Unit Test), 2 घंटा (Half-Yearly/Pre-Board), और 3 घंटा (Full Board Pattern) लाइव `H:MM:SS` टाइमर।
-- **Full Board / Pre-Board Paper Generator (2026–27):** Section A (MCQ/AR), B (2M), C (3M), D (5M), E (Case Study 4M) ब्लूप्रिंट + **Print / Save PDF** बटन।
+## नए अपडेट्स (v8)
+- **NO SHORTS — Sirf Long Videos (>20 min, 1–2.5+ Hrs)!** YouTube Data API v3 `videoDuration=long` filter se saare Shorts automatically block ho jate hain.
+- **10 Top Teacher Options per Chapter:** Har chapter ke **`Watch (10)`** par tap karte hi alag-alag top teachers ke 10 detailed long lectures (thumbnail + channel name + Live/Long badge) dikhte hain!
+- **Teacher & Part Picker:** Preferred teacher chunein (PW, Magnet Brains, LearnoHub, Dear Sir, Bharat Panchal, Garima Goel, Shobhit Nirwan, Digraj Singh Rajput, Vedantu, Unacademy, UP Board Hindi Medium) + **Part 1 / Part 2 / Part 3 / One-Shot / LIVE** filter.
+- **6 Original Hindi-Sanskrit Courses:** Saraswati Prarambh, Saraswati Vidya, Saraswati 2.0, Saraswati Shikhar (JEE PCM), Saraswati Arogya (NEET PCB), aur Saraswati Prayas (Live/Revision).
