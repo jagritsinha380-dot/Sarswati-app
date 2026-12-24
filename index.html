@@ -1978,6 +1978,69 @@
     }
 
     // ---------- AI DOUBT SOLVER ----------
+
+    // === v13 UNIFIED GEMINI AI HELPER (Active 2026 Models + Key Sync + Real Error Reporting) ===
+    const SARASWATI_GEMINI_MODELS = [
+      'gemini-3.8-flash',
+      'gemini-3.5-flash-lite',
+      'gemini-3.6-flash',
+      'gemini-2.5-flash-lite'
+    ];
+
+    function getSaraswatiGeminiKey() {
+      const k1 = (typeof state !== 'undefined' && state.aiApiKey) ? String(state.aiApiKey).trim() : '';
+      const k2 = (typeof state !== 'undefined' && state.geminiKey) ? String(state.geminiKey).trim() : '';
+      let k3 = '';
+      try { k3 = (localStorage.getItem('saraswati_gemini_key') || '').trim(); } catch (e) {}
+      return k1 || k2 || k3 || '';
+    }
+
+    async function callSaraswatiGemini(parts, explicitKey) {
+      const key = (explicitKey || getSaraswatiGeminiKey()).trim();
+      if (!key) {
+        return { ok: false, error: 'Gemini API key save nahi hai. Menu (≡) → YouTube & AI Keys mein free key (aistudio.google.com/apikey) paste karein.', status: 0 };
+      }
+      let lastErr = 'Live AI se response nahi mila.';
+      let lastStatus = 0;
+      for (const model of SARASWATI_GEMINI_MODELS) {
+        try {
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts }] })
+          });
+          lastStatus = resp.status;
+          let data = null;
+          try { data = await resp.json(); } catch (e) {}
+          if (resp.ok) {
+            const ans = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (ans && ans.trim()) {
+              return { ok: true, text: ans.trim(), model };
+            }
+            const finishReason = data?.candidates?.[0]?.finishReason || data?.promptFeedback?.blockReason;
+            lastErr = finishReason ? `Response blocked (${finishReason}).` : 'Empty response from model.';
+          } else {
+            const msg = data?.error?.message || `HTTP ${resp.status}`;
+            lastErr = msg;
+            // Invalid API key / forbidden -> don't waste time retrying other models
+            if (resp.status === 400 && /api[_ ]?key/i.test(msg)) break;
+            if (resp.status === 401 || resp.status === 403) break;
+          }
+        } catch (err) {
+          lastErr = err?.message || 'Network error (internet check karein).';
+        }
+      }
+      return { ok: false, error: lastErr, status: lastStatus };
+    }
+
+    function unwrapBuiltInText(rawQ) {
+      if (typeof getBuiltInAnswer !== 'function') return '';
+      const res = getBuiltInAnswer(rawQ);
+      if (typeof res === 'string') return res;
+      if (res && typeof res.text === 'string') return res.text;
+      return '';
+    }
+
     function formatSimpleMarkdown(text) {
       return escapeHtml(text)
         .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
@@ -2043,24 +2106,26 @@
           if (attached) {
             parts.push({ inline_data: { mime_type: attached.mimeType, data: attached.base64 } });
           }
-          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(state.aiApiKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts }] })
-          });
-          const data = await resp.json();
+          const aiRes = await callSaraswatiGemini(parts, state.aiApiKey);
           state.chatMessages.pop();
-          const answer = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (answer) {
-            state.chatMessages.push({ role: 'ai', text: answer, ytUrl });
+          if (aiRes.ok) {
+            state.chatMessages.push({ role: 'ai', text: aiRes.text, ytUrl });
           } else {
             const fb = getBuiltInAnswer(displayPrompt);
-            state.chatMessages.push({ role: 'ai', text: fb.text + '\n\n(API key check karein — abhi fallback answer dikhaya gaya.)', ytUrl: fb.ytUrl });
+            state.chatMessages.push({
+              role: 'ai',
+              text: `⚠️ **Live AI error:** ${aiRes.error}\n\n` + (fb?.text || ''),
+              ytUrl: fb?.ytUrl || ytUrl
+            });
           }
-        } catch {
+        } catch (err) {
           state.chatMessages.pop();
           const fb = getBuiltInAnswer(displayPrompt);
-          state.chatMessages.push({ role: 'ai', text: fb.text + '\n\n(Network/API error — built-in helper se answer diya gaya.)', ytUrl: fb.ytUrl });
+          state.chatMessages.push({
+            role: 'ai',
+            text: `⚠️ **Network/API error:** ${err?.message || 'Check internet & API key.'}\n\n` + (fb?.text || ''),
+            ytUrl: fb?.ytUrl || ytUrl
+          });
         }
       } else if (attached) {
         state.chatMessages.push({
@@ -2287,6 +2352,10 @@
     document.getElementById('saveAiKeyBtn').addEventListener('click', () => {
       state.aiApiKey = document.getElementById('geminiApiKeyInput').value.trim();
       state.ytApiKey = document.getElementById('ytApiKeyInput').value.trim();
+      try {
+        if (state.aiApiKey) localStorage.setItem('saraswati_gemini_key', state.aiApiKey);
+        else localStorage.removeItem('saraswati_gemini_key');
+      } catch (e) {}
       saveState();
       const m = document.getElementById('aiKeyModal');
       m.classList.add('hidden');
@@ -2297,6 +2366,7 @@
     document.getElementById('clearAiKeyBtn').addEventListener('click', () => {
       state.aiApiKey = '';
       state.ytApiKey = '';
+      try { localStorage.removeItem('saraswati_gemini_key'); } catch (e) {}
       document.getElementById('geminiApiKeyInput').value = '';
       document.getElementById('ytApiKeyInput').value = '';
       saveState();
@@ -3622,32 +3692,28 @@ Made by Ansh Kumar Sinha`;
         const userDisplay = (ts ? `[${ts}] ` : '') + question;
         appendCopilotMsg('user', userDisplay);
 
-        const gKey = (typeof state !== 'undefined' && state.geminiKey) ? state.geminiKey : localStorage.getItem('saraswati_gemini_key') || '';
-        const promptCtx = `You are Saraswati Live AI Tutor sitting right next to a student watching a YouTube lecture titled "${statusLabel}"${ts ? ' at timestamp ' + ts : ''}. Give a short, super clear Hinglish explanation (max 5 lines, with formula/example if needed) so they don't leave the class. Student question: ${question}`;
+        const gKey = getSaraswatiGeminiKey();
+        const cls = (typeof state !== 'undefined' && state.profile?.cls) ? state.profile.cls : '11';
+        const board = (typeof state !== 'undefined' && state.profile?.board) ? state.profile.board : 'CBSE';
+        const promptCtx = `You are Saraswati Live AI Tutor sitting next to a Class ${cls} (${board}) student watching a YouTube lecture titled "${statusLabel}"${ts ? ' at timestamp ' + ts : ''}. Answer the student's EXACT question accurately in clear, simple Hinglish (max 6 lines, include exact formula/example if needed). Student question: ${question}`;
 
-        if (gKey && gKey.startsWith('AIza')) {
-          try {
-            appendCopilotMsg('ai', 'Soch raha hoon...');
-            const log = document.getElementById('copilotChatLog');
-            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(gKey)}`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ contents: [{ parts: [{ text: promptCtx }] }] })
-            });
-            const data = await res.json();
-            const ans = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Sorry, is scene ka live answer abhi nahi mila.';
-            if (log.lastChild) log.removeChild(log.lastChild);
-            appendCopilotMsg('ai', ans);
+        const log = document.getElementById('copilotChatLog');
+        if (gKey) {
+          appendCopilotMsg('ai', 'Soch raha hoon...');
+          const aiRes = await callSaraswatiGemini([{ text: promptCtx }], gKey);
+          if (log && log.lastChild) log.removeChild(log.lastChild);
+          if (aiRes.ok) {
+            appendCopilotMsg('ai', (ts ? `⏱ **${ts}** — ` : '') + aiRes.text);
             return;
-          } catch (e) {
-            // Fall through to offline helper
           }
+          const fbText = unwrapBuiltInText(question);
+          appendCopilotMsg('ai', `⚠️ **Live AI error:** ${aiRes.error}\n\n${fbText || 'Menu (≡) → YouTube & AI Keys mein apni Gemini API key check karein.'}`);
+          return;
         }
-        // Smart offline scene-wise fallback
-        const offline = (typeof getBuiltInAnswer === 'function')
-          ? getBuiltInAnswer(question + ' ' + statusLabel)
-          : `**${ts ? 'Scene ' + ts + ' • ' : ''}${statusLabel}:** Concept ko 2 steps mein samjhein — (1) Diye gaye values note karein, (2) Chapter ka main formula lagakar step-by-step solve karein. *(Exact live AI response ke liye Menu → YouTube & AI Keys mein free Gemini API key add karein.)*`;
-        appendCopilotMsg('ai', (ts ? `⏱ **${ts}** — ` : '') + offline);
+        const fbText = unwrapBuiltInText(question);
+        const noKeyHint = '*(Exact live AI answers ke liye Menu ≡ → **YouTube & AI Keys** mein apni free Gemini API key save karein — aistudio.google.com/apikey)*';
+        const prefix = ts ? `⏱ **${ts}** — ` : '';
+        appendCopilotMsg('ai', prefix + (fbText ? fbText + '\n\n' : '') + noKeyHint);
       }
 
       document.getElementById('copilotForm')?.addEventListener('submit', (e) => {
@@ -3746,27 +3812,59 @@ Made by Ansh Kumar Sinha`;
 
       // === v12 UPGRADE: YELLOW STAR FLOATING AI SHEET (INSTANT OVERLAY) ===
       function getAppHelpAnswer(q) {
-        const lq = q.toLowerCase();
-        if (lq.includes('api') || lq.includes('key') || lq.includes('youtube') || lq.includes('gemini')) {
-          return '<strong>API Keys Setup:</strong> Upar Left Menu (≡) kholein → <strong>YouTube & AI Keys</strong> par tap karein → apni free YouTube Data API v3 key (long lectures ke liye) aur Gemini API key (live AI doubts ke liye) paste karke <strong>Save</strong> karein. Keys sirf aapke phone mein safe rehti hain!';
+        const lq = String(q || '').toLowerCase().trim();
+        // Greetings
+        if (/^(hi|hii+|hello|hey|namaste|good\s+(morning|afternoon|evening)|yo|hlo)\b/.test(lq) && lq.length <= 28) {
+          const nm = (typeof state !== 'undefined' && state.profile?.name) ? state.profile.name : 'Student';
+          return `<strong>Namaste ${escapeHtml(nm)}! 🙏</strong> Main <strong>Saraswati AI Guru</strong> hoon.<br/>Mujhse aap pooch sakte hain:<br/>• Koi bhi <strong>Class 6–12</strong> doubt (Physics, Chemistry, Maths, Bio)<br/>• App help: <em>Mock Test, CatchUp, Digital Books, API Keys, Courses, Teachers, Rotate Mode, Galti Diary, WhatsApp Report</em>!`;
         }
-        if (lq.includes('mock') || lq.includes('test') || lq.includes('cheat') || lq.includes('exam')) {
-          return '<strong>Mock Test & Anti-Cheat:</strong> Neeche <strong>Tests</strong> tab kholein → duration (1–3 hr) aur chapter chunein → Start karein. Test ke dauran <strong>app ya tab chhodne par exam wahin auto-submit</strong> ho jata hai aur sirf ab tak ke marks judte hain!';
+        // API Keys
+        if (lq === 'youtube aur gemini api key kahan daalein?' || lq.includes('api key') || lq.includes('youtube key') || lq.includes('gemini key') || lq.includes('keys kahan') || lq.includes('ai key')) {
+          return '<strong>API Keys Setup:</strong> Upar Left Menu (≡) kholein → <strong>YouTube & AI Keys</strong> par tap karein → apni free YouTube Data API v3 key (long lectures ke liye) aur Gemini API key (<code>aistudio.google.com/apikey</code>) paste karke <strong>Save</strong> karein. Keys sirf aapke phone mein safe rehti hain!';
         }
-        if (lq.includes('catch') || lq.includes('backlog') || lq.includes('flashcard') || lq.includes('concept')) {
-          return '<strong>CatchUp & Flashcards:</strong> Home par <strong>CatchUp</strong> se missed chapters ko daily targets mein todein, aur <strong>Concept Lab</strong> se formula flashcards swipe karke revise karein + seedha <strong>Source Video</strong> kholein!';
+        // Mock Test & Anti-Cheat
+        if (lq === 'mock test aur anti-cheat kaise kaam karta hai?' || lq.includes('anti-cheat') || lq.includes('anti cheat') || lq.includes('mock test') || lq.includes('app chhodne') || lq.includes('pre-board') || lq.includes('board paper')) {
+          return '<strong>Mock Test & Anti-Cheat:</strong> Neeche <strong>Tests</strong> tab kholein → duration (1–3 hr) aur chapter chunein → Start karein. Test ke dauran <strong>app ya tab chhodne par exam wahin auto-submit</strong> ho jata hai aur sirf ab tak ke marks judte hain! Wahin se <strong>2026–27 Board Paper PDF</strong> bhi print ho jata hai.';
         }
-        if (lq.includes('book') || lq.includes('ncert') || lq.includes('pdf') || lq.includes('formula')) {
-          return '<strong>Digital Books:</strong> Menu (≡) → <strong>Digital NCERT Books</strong> ya Home grid mein <strong>Digital Books</strong> par tap karein — wahin se Class 6–12 official NCERT PDFs aur Physics/Chem/Maths/Bio quick formula sheets mil jayengi!';
+        // CatchUp & Flashcards
+        if (lq === 'backlog catchup aur flashcards kaise chalayein?' || lq.includes('catchup') || lq.includes('backlog') || lq.includes('flashcard') || lq.includes('concept lab')) {
+          return '<strong>CatchUp & Flashcards:</strong> Home par <strong>CatchUp</strong> se missed chapters ko daily targets mein todein, aur <strong>Concept Lab</strong> se formula flashcards swipe karke revise karein + seedha <strong>Source Video</strong> timestamp par jump karein!';
         }
-        if (lq.includes('community') || lq.includes('post')) {
-          return '<strong>Student Community:</strong> Menu (≡) → <strong>Student Community</strong> mein aap study tips/doubts post kar sakte hain aur Helpful like karke +2 XP / +10 XP kama sakte hain!';
+        // Digital Books & NCERT
+        if (lq.includes('digital book') || lq.includes('digital ncert') || lq.includes('ncert pdf') || lq.includes('formula sheet')) {
+          return '<strong>Digital NCERT Books:</strong> Menu (≡) → <strong>Digital NCERT Books</strong> ya Home grid mein <strong>Digital Books</strong> par tap karein — wahin se Class 6–12 official NCERT PDFs (<code>ncert.nic.in</code>) aur quick formula sheets mil jayengi!';
         }
-        if (lq.includes('meter') || lq.includes('prep') || lq.includes('xp') || lq.includes('streak')) {
-          return '<strong>Preparation Meter & XP:</strong> Upar Gift icon se roz <strong>+50 XP</strong> claim karein. Flame/XP pill ya Menu → <strong>Preparation Meter</strong> se apni live % readiness dekhein!';
+        // Courses & Teachers & Long Lectures
+        if (lq.includes('course') || lq.includes('batch') || lq.includes('teacher') || lq.includes('sir ') || lq.includes('rotate') || lq.includes('fullscreen') || lq.includes('landscape') || lq.includes('short')) {
+          return '<strong>Courses & Long Lectures:</strong> Neeche <strong>Lectures</strong> tab kholein → 6 Hindi-Sanskrit batches milenge (<em>Saraswati Prarambh, Vidya, 2.0, Shikhar JEE, Arogya NEET, Prayas</em>). Har chapter ke liye <strong>10 top teacher options</strong> (long 1–3 hr videos, NO Shorts) + player mein <strong>Rotate</strong> fullscreen mode aur neeche <strong>Live AI Co-Pilot</strong> hai!';
         }
-        if (lq.includes('feature') || lq.includes('guide') || lq.includes('use') || lq.includes('kaise')) {
-          return '<strong>Saraswati App Guide:</strong><br/>• <strong>Lectures:</strong> Chapter-wise 10 long teachers options + Rotate mode + neeche Live AI Co-Pilot.<br/>• <strong>Tests:</strong> 1–3 hr timer + Board paper generator + Anti-Cheat auto-submit.<br/>• <strong>Menu (≡):</strong> Digital Books, CatchUp, Community, Prep Meter, API Keys, Share.<br/>• <strong>Yellow Star AI:</strong> Kahin se bhi live doubt ya app help!';
+        // Class / Board / Stream / Profile
+        if (lq.includes('profile') || lq.includes('school') || lq.includes('change class') || lq.includes('board change') || lq.includes('stream') || lq.includes('pcm') || lq.includes('pcb')) {
+          return '<strong>Profile, Class & Stream:</strong> Menu (≡) → <strong>Edit Profile & School</strong> (ya header mein Class/Board pill) par tap karke apna Naam, School, Class (6th–12th), Board (CBSE / UP Board / ICSE), aur Class 11–12 ka <strong>PCM / PCB</strong> stream kabhi bhi badal sakte hain.';
+        }
+        // Community
+        if (lq.includes('student community') || lq.includes('community')) {
+          return '<strong>Student Community:</strong> Menu (≡) → <strong>Student Community</strong> mein aap study tips/doubts post kar sakte hain aur Helpful like karke <strong>+2 XP / +10 XP</strong> kama sakte hain!';
+        }
+        // Prep Meter / XP / Streak
+        if (lq.includes('prep meter') || lq.includes('preparation meter') || lq.includes('claim xp') || lq.includes('gift') || lq.includes('streak') || lq.includes('xp')) {
+          return '<strong>Preparation Meter & XP:</strong> Upar <strong>Gift icon</strong> se roz <strong>+50 XP</strong> claim karein. Flame/XP pill ya Menu (≡) → <strong>Preparation Meter</strong> se apni live % readiness dekhein!';
+        }
+        // Veda AI / Photo Upload
+        if (lq.includes('veda') || lq.includes('photo') || lq.includes('image') || lq.includes('camera') || lq.includes('doubt tab')) {
+          return '<strong>Veda AI (Photo Upload):</strong> Neeche <strong>AI Doubt</strong> tab ya is sheet ke neeche <em>Open Full Veda AI</em> par tap karein. Question ki photo upload karein — Board Examiner aur Feynman mode ke saath step-by-step solution milega!';
+        }
+        // Analytics / Galti Diary / Rescue / WhatsApp Report
+        if (lq.includes('analytic') || lq.includes('galti') || lq.includes('rescue') || lq.includes('whatsapp') || lq.includes('report')) {
+          return '<strong>Analytics & Smart Tools:</strong> Neeche <strong>Analytics</strong> tab mein charts, <strong>Galti Diary</strong> (galat hue sawalon ka record), <strong>Exam Rescue Mode</strong>, aur 1-tap <strong>Weekly WhatsApp Report Card</strong> milta hai!';
+        }
+        // APK / Offline / Share / Creator
+        if (lq.includes('apk') || lq.includes('install') || lq.includes('play store') || lq.includes('share') || lq.includes('creator') || lq.includes('who made') || lq.includes('kisne banaya')) {
+          return '<strong>Saraswati App Info:</strong> Yeh app <strong>Ansh Kumar Sinha</strong> ne banaya hai (© 2026, 100% Free). Android APK banane ke liye live URL ko <strong>PWABuilder</strong> par daal kar <code>.apk/.aab</code> generate kar sakte hain, aur <strong>Menu (≡) → Share App Link</strong> se doston ko bhej sakte hain!';
+        }
+        // General App Guide
+        if (lq === 'app ke sare features kaise use karein?' || lq.includes('app guide') || lq.includes('app features') || lq.includes('saraswati app') || lq.includes('all features') || lq.includes('kya kya hai')) {
+          return '<strong>Saraswati App Complete Guide:</strong><br/>• <strong>Lectures:</strong> 6 courses, 10 long teacher options, Rotate mode & Live AI Co-Pilot.<br/>• <strong>Tests:</strong> 1–3 hr Mock Test, Board Paper PDF & Anti-Cheat auto-submit.<br/>• <strong>AI Doubt:</strong> Photo upload, Board Examiner & Feynman mode.<br/>• <strong>Analytics:</strong> Progress charts, Galti Diary & WhatsApp Report.<br/>• <strong>Menu (≡):</strong> Digital NCERT Books, CatchUp, Community, Prep Meter, API Keys, Profile & Share.';
         }
         return null;
       }
@@ -3790,28 +3888,28 @@ Made by Ansh Kumar Sinha`;
           appendFabMsg('ai', appAns);
           return;
         }
-        const gKey = (typeof state !== 'undefined' && state.geminiKey) ? state.geminiKey : localStorage.getItem('saraswati_gemini_key') || '';
+        const gKey = getSaraswatiGeminiKey();
         const vidCtx = document.getElementById('inAppYtStatus')?.textContent || 'Saraswati App';
-        if (gKey && gKey.startsWith('AIza')) {
-          try {
-            appendFabMsg('ai', 'Soch raha hoon...');
-            const log = document.getElementById('fabAiChatLog');
-            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(gKey)}`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ contents: [{ parts: [{ text: `You are Saraswati AI Guru inside the Saraswati EdTech app (context: ${vidCtx}). Answer clearly in short Hinglish: ${question}` }] }] })
-            });
-            const data = await res.json();
-            const ans = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Is sawal ka jawab abhi nahi mila.';
-            if (log.lastChild) log.removeChild(log.lastChild);
-            appendFabMsg('ai', typeof formatSimpleMarkdown === 'function' ? formatSimpleMarkdown(ans) : escapeHtml(ans));
+        const cls = (typeof state !== 'undefined' && state.profile?.cls) ? state.profile.cls : '11';
+        const board = (typeof state !== 'undefined' && state.profile?.board) ? state.profile.board : 'CBSE';
+        const log = document.getElementById('fabAiChatLog');
+        if (gKey) {
+          appendFabMsg('ai', 'Soch raha hoon...');
+          const promptText = `You are Saraswati AI Guru inside the Saraswati EdTech app for a Class ${cls} (${board}) student (current screen/video: ${vidCtx}). Answer the student's question ACCURATELY and concisely in simple Hinglish/English with exact formula or steps when needed. Question: ${question}`;
+          const aiRes = await callSaraswatiGemini([{ text: promptText }], gKey);
+          if (log && log.lastChild) log.removeChild(log.lastChild);
+          if (aiRes.ok) {
+            appendFabMsg('ai', typeof formatSimpleMarkdown === 'function' ? formatSimpleMarkdown(aiRes.text) : escapeHtml(aiRes.text));
             return;
-          } catch (e) {}
+          }
+          const fbText = unwrapBuiltInText(question);
+          const errHtml = `<strong>⚠️ Live AI error:</strong> ${escapeHtml(aiRes.error)}<br/><span class="text-amber-200 text-[10px]">Menu (≡) → YouTube & AI Keys mein apni Gemini key check karein.</span>` + (fbText ? '<br/><br/>' + formatSimpleMarkdown(fbText) : '');
+          appendFabMsg('ai', errHtml);
+          return;
         }
-        const fallback = (typeof getBuiltInAnswer === 'function')
-          ? (typeof formatSimpleMarkdown === 'function' ? formatSimpleMarkdown(getBuiltInAnswer(question)) : escapeHtml(getBuiltInAnswer(question)))
-          : 'Apna sawal thoda aur detail mein likhein, ya Menu → YouTube & AI Keys mein free Gemini key add karke unlimited live AI paayein!';
-        appendFabMsg('ai', fallback);
+        const fbText = unwrapBuiltInText(question);
+        const noKeyHtml = `${fbText ? formatSimpleMarkdown(fbText) + '<br/><br/>' : ''}<span class="text-amber-200">⚠️ Live AI answer ke liye <strong>Menu (≡) → YouTube & AI Keys</strong> mein apni free Gemini API key (aistudio.google.com/apikey) save karein.</span>`;
+        appendFabMsg('ai', noKeyHtml);
       }
 
       const fabBtn = document.getElementById('fabAiGuruBtn');
