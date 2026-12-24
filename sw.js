@@ -1,4 +1,4 @@
-const CACHE_NAME = 'saraswati-edu-v22';
+const CACHE_NAME = 'saraswati-edu-v24';
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll([
