@@ -39,12 +39,52 @@
     .nav-btn.active { color: #3730a3; }
     .nav-btn.active .nav-pill { background: #eef2ff; }
     .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .video-rotated-fallback {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 90 !important;
+      background: #000 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+    }
+    .video-rotated-fallback iframe {
+      width: 100vh !important;
+      height: 100vw !important;
+      max-width: none !important;
+      max-height: none !important;
+      transform: rotate(90deg) !important;
+      position: relative !important;
+    }
+    .rotate-exit-btn {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 99;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fde68a;
+      border: 1px solid rgba(253, 230, 138, 0.5);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    @media print {
+      header, nav, footer, #toast, .no-print { display: none !important; }
+      body { padding-bottom: 0 !important; background: #fff !important; }
+      .card-soft { box-shadow: none !important; border: 1px solid #d6d3d1 !important; }
+    }
   </style>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="saraswati_icon.png" />
 </head>
 <body class="min-h-screen antialiased">
 
+  <button type="button" id="exitRotateBtn" class="hidden rotate-exit-btn">✕ Exit Rotate</button>
   <!-- Toast Container -->
   <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] hidden px-4 py-2.5 rounded-full bg-indigo-950 text-amber-200 text-sm font-medium shadow-xl border border-amber-400/30 transition-all"></div>
 
@@ -247,6 +287,31 @@
         </button>
       </div>
 
+      <!-- Smart Exam Rescue Mode (v6) -->
+      <div class="card-soft rounded-2xl p-4 space-y-3 border-emerald-200 bg-gradient-to-r from-emerald-50/70 to-teal-50/60">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-extrabold text-emerald-900 flex items-center gap-1.5">
+            <i data-lucide="zap" class="w-4 h-4 text-emerald-600"></i> Aaj Sirf 20 Min Hain? (Exam Rescue)
+          </div>
+          <span id="rescueDaysBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-emerald-200 text-emerald-800">Plan Ready</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <select id="rescueMinutesSelect" class="px-3 py-2 rounded-xl border border-emerald-200 bg-white text-xs font-semibold">
+            <option value="20">Sirf 20 Minutes</option>
+            <option value="45">45 Minutes</option>
+            <option value="60">60 Minutes</option>
+          </select>
+          <input id="rescueExamDate" type="date" class="px-3 py-2 rounded-xl border border-emerald-200 bg-white text-xs font-semibold" />
+        </div>
+        <div id="rescuePlanOutput" class="text-xs text-stone-700 bg-white/80 rounded-xl p-3 border border-emerald-100 leading-relaxed">
+          Apna time chunein—app aapko aapka sabse zaroori next chapter aur quick quiz suggest karega.
+        </div>
+        <div class="flex gap-2">
+          <button type="button" id="generateRescueBtn" class="flex-1 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow">Generate Plan</button>
+          <button type="button" id="startRescueQuizBtn" class="px-3.5 py-2 rounded-xl bg-white border border-emerald-300 text-emerald-800 text-xs font-bold hover:bg-emerald-50">3-Q Drill</button>
+        </div>
+      </div>
+
       <!-- Recommended For You -->
       <div class="space-y-2.5">
         <div class="flex items-center justify-between">
@@ -295,15 +360,20 @@
           </button>
         </form>
         <div id="inAppYtPlayerWrap" class="hidden space-y-2">
-          <div class="relative w-full overflow-hidden rounded-xl bg-slate-950 shadow-inner" style="padding-bottom:56.25%;height:0;">
+          <div id="inAppYtFrameBox" class="relative w-full overflow-hidden rounded-xl bg-slate-950 shadow-inner" style="padding-bottom:56.25%;height:0;">
             <iframe id="inAppYtIframe" src="" title="In-app YouTube video player"
               class="absolute top-0 left-0 w-full h-full border-0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen></iframe>
           </div>
-          <div class="flex items-center justify-between gap-2">
-            <span id="inAppYtStatus" class="text-[11px] font-medium text-stone-600 truncate">Playing inside Saraswati App</span>
-            <button type="button" id="saveInAppYtBtn" class="px-3 py-1 rounded-lg bg-indigo-900 text-white text-[11px] font-bold shrink-0 hover:bg-indigo-800">+ Save Video</button>
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span id="inAppYtStatus" class="text-[11px] font-medium text-stone-600 truncate flex-1">Playing inside Saraswati App</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" id="rotateYtBtn" class="px-2.5 py-1 rounded-lg bg-amber-600 text-white text-[11px] font-bold hover:bg-amber-700 flex items-center gap-1">
+                <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Rotate
+              </button>
+              <button type="button" id="saveInAppYtBtn" class="px-3 py-1 rounded-lg bg-indigo-900 text-white text-[11px] font-bold hover:bg-indigo-800">+ Save Video</button>
+            </div>
           </div>
         </div>
         <div id="savedVideosBar" class="hidden pt-1 space-y-1.5">
@@ -379,11 +449,13 @@
               </select>
             </div>
             <div>
-              <label for="testCountSelect" class="block text-[11px] font-semibold text-stone-600 mb-1">Questions</label>
+              <label for="testCountSelect" class="block text-[11px] font-semibold text-stone-600 mb-1">Duration & Pattern</label>
               <select id="testCountSelect" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-semibold">
-                <option value="5">5 Questions (5 min)</option>
-                <option value="8" selected>8 Questions (8 min)</option>
-                <option value="12">12 Questions (12 min)</option>
+                <option value="5:5">Quick Quiz (5 Q • 5 min)</option>
+                <option value="8:15" selected>Standard Quiz (8 Q • 15 min)</option>
+                <option value="12:60">Unit Test (1 Hour • 60 min)</option>
+                <option value="20:120">Half-Yearly / Pre-Board (2 Hours)</option>
+                <option value="30:180">Full Board Pattern (3 Hours)</option>
               </select>
             </div>
           </div>
@@ -391,6 +463,37 @@
           <button type="button" id="startCustomTestBtn" class="w-full py-3 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-sm font-bold shadow transition flex items-center justify-center gap-2">
             <i data-lucide="play" class="w-4 h-4"></i> Start Mock Test Now
           </button>
+        </div>
+
+        <!-- Full NCERT Board / Pre-Board Paper Pattern Generator (v7) -->
+        <div class="card-soft rounded-3xl p-4 space-y-3 border-amber-300 bg-gradient-to-br from-amber-50/60 to-orange-50/40">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-indigo-950 flex items-center gap-1.5">
+              <i data-lucide="file-text" class="w-4 h-4 text-amber-700"></i> Full Board / Pre-Board Paper (2026–27)
+            </h3>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-200 text-amber-900">1–3 Hrs</span>
+          </div>
+          <p class="text-[11px] text-stone-600">Latest NCERT syllabus ke Section A (MCQ), B (2M), C (3M), D (5M) & E (Case Study 4M) pattern par poora 70/80-mark paper banayein.</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <select id="paperSubjectSelect" class="px-3 py-2 rounded-xl border border-amber-200 bg-white text-xs font-semibold">
+              <option value="Maths">Maths (80 Marks)</option>
+              <option value="Science">Science (80 Marks)</option>
+              <option value="Physics">Physics 11–12 (70 Marks)</option>
+              <option value="Chemistry">Chemistry 11–12 (70 Marks)</option>
+              <option value="Biology">Biology 11–12 (70 Marks)</option>
+              <option value="SST">Social Science (80 Marks)</option>
+              <option value="English">English (80 Marks)</option>
+            </select>
+            <select id="paperDurationSelect" class="px-3 py-2 rounded-xl border border-amber-200 bg-white text-xs font-semibold">
+              <option value="60">1 Hour (Unit Paper)</option>
+              <option value="120">2 Hours (Pre-Board)</option>
+              <option value="180" selected>3 Hours (Full Board)</option>
+            </select>
+            <button type="button" id="generateBoardPaperBtn" class="col-span-2 sm:col-span-1 py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow">
+              Generate Paper
+            </button>
+          </div>
+          <div id="boardPaperOutput" class="hidden bg-white rounded-2xl p-4 border border-amber-200 space-y-3 text-xs text-stone-800"></div>
         </div>
 
         <!-- Weekly Schedule Card -->
@@ -402,6 +505,21 @@
             <span id="weeklyTestStatus" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Ready</span>
           </div>
           <p class="text-xs text-stone-600">Har hafte kam se kam 1 Weekly Mock Test aur Class 9–10 students ke liye 1 Pre-Board set zaroor solve karein.</p>
+        </div>
+
+        <!-- Galti Diary (Mistake DNA Notebook - v6) -->
+        <div class="card-soft rounded-2xl p-4 space-y-2.5 border-rose-200 bg-rose-50/40">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-rose-900 flex items-center gap-1.5">
+              <i data-lucide="book-x" class="w-4 h-4 text-rose-600"></i> Galti Diary (Mistake DNA)
+            </div>
+            <span id="galtiCountBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800">0 Mistakes</span>
+          </div>
+          <p class="text-[11px] text-stone-600">Har galat MCQ apne-aap yahan save hota hai. 2 baar sahi karne par hi diary se hatta hai!</p>
+          <div id="galtiListPreview" class="space-y-1.5"></div>
+          <button type="button" id="retestMistakesBtn" class="hidden w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow">
+            Re-Test Mistakes Only
+          </button>
         </div>
 
         <!-- Past Test History -->
@@ -470,6 +588,13 @@
         <button type="button" id="openAiKeyBtn" class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-stone-300 text-xs font-bold text-indigo-900 hover:bg-indigo-50 shrink-0">
           <i data-lucide="key-round" class="w-3.5 h-3.5"></i> AI Key
         </button>
+      </div>
+
+      <!-- AI Learning Modes (v6) -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5" id="aiModeBar">
+        <button type="button" data-ai-mode="tutor" class="ai-mode-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border bg-indigo-900 text-white border-indigo-900">Tutor Mode</button>
+        <button type="button" data-ai-mode="examiner" class="ai-mode-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border bg-white text-stone-700 border-stone-300">Kahaan Number Katenge? (Examiner)</button>
+        <button type="button" data-ai-mode="feynman" class="ai-mode-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border bg-white text-stone-700 border-stone-300">Mujhe Padhao (Feynman)</button>
       </div>
 
       <!-- Quick Prompt Chips -->
@@ -548,6 +673,22 @@
         </div>
       </div>
 
+      <!-- Weekly Progress Report Card (v6) -->
+      <div class="card-soft rounded-2xl p-4 space-y-2.5 border-indigo-200 bg-indigo-50/40">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-extrabold text-indigo-950 flex items-center gap-1.5">
+              <i data-lucide="share-2" class="w-4 h-4 text-indigo-700"></i> Weekly Report Card (WhatsApp Ready)
+            </div>
+            <div class="text-[11px] text-stone-600 mt-0.5">Parents ya khud ko 1-tap mein weekly report bhejein.</div>
+          </div>
+          <button type="button" id="shareWeeklyReportBtn" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow shrink-0">
+            Copy / Share
+          </button>
+        </div>
+        <pre id="weeklyReportPreview" class="hidden whitespace-pre-wrap text-[11px] bg-white p-3 rounded-xl border border-indigo-100 text-stone-700 font-sans leading-relaxed"></pre>
+      </div>
+
       <div class="card-soft rounded-2xl p-4 flex items-center justify-between gap-3">
         <div>
           <div class="text-xs font-extrabold text-indigo-950">Reset Progress Data</div>
@@ -602,6 +743,9 @@
         profile: { name: '', school: '', cls: '10', board: 'CBSE', stream: 'PCM', setupDone: false },
         watchedIds: [],
         savedVideos: [],
+        mistakes: [],
+        aiMode: 'tutor',
+        rescueExamDate: '',
         testHistory: [],
         dailyScore: 0,
         streakDays: 1,
@@ -636,6 +780,8 @@
           subjectStats: { ...defaults.subjectStats, ...(parsed.subjectStats || {}) },
           watchedIds: Array.isArray(parsed.watchedIds) ? parsed.watchedIds : [],
           savedVideos: Array.isArray(parsed.savedVideos) ? parsed.savedVideos : [],
+          mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
+          aiMode: parsed.aiMode || 'tutor',
           testHistory: Array.isArray(parsed.testHistory) ? parsed.testHistory : [],
           chatMessages: Array.isArray(parsed.chatMessages) && parsed.chatMessages.length ? parsed.chatMessages : defaults.chatMessages
         };
@@ -1221,14 +1367,15 @@
       return unique.slice(0, Math.min(count, unique.length));
     }
 
-    function startTest(mode, subject, count) {
+    function startTest(mode, subject, count, customMinutes) {
       clearInterval(quizTimerInterval);
       const questions = buildQuestionSet(subject, count);
       if (!questions.length) {
         showToast('Is filter mein questions nahi mile.');
         return;
       }
-      const modeLabel = mode === 'preboard' ? `Pre-Board Mock (${state.profile.board})` : mode === 'weekly' ? 'Weekly Mock Test' : 'Quick Practice Quiz';
+      const totalMins = Number(customMinutes) > 0 ? Number(customMinutes) : questions.length;
+      const modeLabel = mode === 'preboard' ? `Pre-Board Mock (${state.profile.board} • ${totalMins} min)` : mode === 'weekly' ? `Weekly Mock Test (${totalMins} min)` : `Quick Practice Quiz (${totalMins} min)`;
       activeQuiz = {
         mode,
         modeLabel,
@@ -1236,7 +1383,7 @@
         questions,
         index: 0,
         answers: [],
-        secondsLeft: questions.length * 60
+        secondsLeft: totalMins * 60
       };
       document.getElementById('testSetupView').classList.add('hidden');
       document.getElementById('testResultView').classList.add('hidden');
@@ -1257,9 +1404,13 @@
 
     function updateTimerText() {
       if (!activeQuiz) return;
-      const m = Math.floor(Math.max(0, activeQuiz.secondsLeft) / 60);
-      const s = Math.max(0, activeQuiz.secondsLeft) % 60;
-      document.getElementById('testTimer').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      const totalSec = Math.max(0, activeQuiz.secondsLeft);
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      document.getElementById('testTimer').textContent = h > 0
+        ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
+        : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
     function renderActiveQuestion() {
@@ -1292,6 +1443,22 @@
         if (!state.subjectStats[q.subject]) state.subjectStats[q.subject] = { right: 0, total: 0 };
         state.subjectStats[q.subject].total += 1;
         if (isRight) state.subjectStats[q.subject].right += 1;
+        // Galti Diary tracking
+        if (!state.mistakes) state.mistakes = [];
+        const existingIdx = state.mistakes.findIndex(m => m.q === q.q);
+        if (!isRight) {
+          if (existingIdx >= 0) {
+            state.mistakes[existingIdx].streak = 0;
+          } else {
+            state.mistakes.unshift({ q: q.q, opts: q.opts, ans: q.ans, exp: q.exp, subject: q.subject, cls: q.cls, streak: 0 });
+            state.mistakes = state.mistakes.slice(0, 40);
+          }
+        } else if (existingIdx >= 0) {
+          state.mistakes[existingIdx].streak = (state.mistakes[existingIdx].streak || 0) + 1;
+          if (state.mistakes[existingIdx].streak >= 2) {
+            state.mistakes.splice(existingIdx, 1);
+          }
+        }
       });
       const total = activeQuiz.questions.length;
       const pct = Math.round((correct / total) * 100);
@@ -1338,6 +1505,7 @@
     }
 
     function renderTestHistory() {
+      if (typeof renderGaltiDiary === 'function') renderGaltiDiary();
       const container = document.getElementById('testHistoryList');
       const status = document.getElementById('weeklyTestStatus');
       if (!state.testHistory.length) {
@@ -1418,7 +1586,11 @@
         renderChat();
         try {
           const parts = [{
-            text: `You are Saraswati, a helpful tutor for Indian students in Class ${state.profile.cls} (${state.profile.board}). Explain clearly step-by-step in simple Hinglish/English in under 180 words: ${displayPrompt}`
+            text: (state.aiMode === 'examiner'
+              ? `You are a strict ${state.profile.board} Board Examiner for Class ${state.profile.cls}. Check this student answer/photo for missing steps, SI units, keywords, and diagrams. Clearly list "Kahaan marks katenge" (exact deductions), give an estimated score, and write the short full-marks model answer in simple Hinglish/English: ${displayPrompt}`
+              : state.aiMode === 'feynman'
+                ? `You are a friendly student listener using the Feynman technique for Class ${state.profile.cls} (${state.profile.board}). The student just tried to teach you this concept. Praise what they got right, point out any missing formula or mistake gently, and give 1 quick tip in Hinglish/English: ${displayPrompt}`
+                : `You are Saraswati, a helpful tutor for Indian students in Class ${state.profile.cls} (${state.profile.board}). Explain clearly step-by-step in simple Hinglish/English in under 180 words: ${displayPrompt}`)
           }];
           if (attached) {
             parts.push({ inline_data: { mime_type: attached.mimeType, data: attached.base64 } });
@@ -1446,6 +1618,18 @@
         state.chatMessages.push({
           role: 'ai',
           text: `Photo mil gaya! Image se step-by-step explanation ke liye upar **"AI Key"** button par apni free Gemini API key (aistudio.google.com/apikey) paste karke Save karein—phir main koi bhi photo question turant solve kar dunga!`,
+          ytUrl
+        });
+      } else if (state.aiMode === 'examiner') {
+        state.chatMessages.push({
+          role: 'ai',
+          text: `**Board Examiner Checklist (${state.profile.board} Class ${state.profile.cls}):**\n• Given values & formula likha? (**1 mark**)\n• Calculation step-by-step hai? (**1 mark**)\n• Final answer ke saath **SI unit** lagayi? (**0.5 mark**)\n• Important keywords/labelled diagram banaya? (**0.5 mark**)\n\n*(Exact photo/text checking ke liye upar **AI Key** mein free Gemini API key add karein.)*`,
+          ytUrl
+        });
+      } else if (state.aiMode === 'feynman') {
+        state.chatMessages.push({
+          role: 'ai',
+          text: `**Wah! Achha explain kiya.** Check karo kya aapne yeh 3 cheezein boli:\n1. Definition apne words mein\n2. Exact Formula / Equation\n3. 1 Real-life example\n\n*(Full AI feedback ke liye upar **AI Key** mein free Gemini API key lagayein.)*`,
           ytUrl
         });
       } else {
@@ -1601,8 +1785,9 @@
     document.getElementById('startCustomTestBtn').addEventListener('click', () => {
       const mode = document.getElementById('testModeSelect').value;
       const subj = document.getElementById('testSubjectSelect').value;
-      const cnt = Number(document.getElementById('testCountSelect').value);
-      startTest(mode, subj, cnt);
+      const rawVal = String(document.getElementById('testCountSelect').value);
+      const [qCnt, mins] = rawVal.includes(':') ? rawVal.split(':').map(Number) : [Number(rawVal), Number(rawVal)];
+      startTest(mode, subj, qCnt, mins);
     });
 
     document.getElementById('nextQuestionBtn').addEventListener('click', () => {
@@ -1674,6 +1859,7 @@
     document.getElementById('resetDataBtn').addEventListener('click', () => {
       state.watchedIds = [];
       state.testHistory = [];
+      state.mistakes = [];
       state.dailyScore = 0;
       state.subjectStats = {
         Maths: { right: 0, total: 0 },
@@ -1873,6 +2059,267 @@
         e.preventDefault();
         autoPlayQueryInApp(autoBtn.dataset.autoplayQuery, autoBtn.dataset.autoplayLabel || 'Lecture', autoBtn.href);
       }
+    });
+
+
+    // ---------- v6 UNIQUE FEATURES ----------
+    function renderGaltiDiary() {
+      const badge = document.getElementById('galtiCountBadge');
+      const list = document.getElementById('galtiListPreview');
+      const btn = document.getElementById('retestMistakesBtn');
+      if (!badge || !list || !btn) return;
+      const items = state.mistakes || [];
+      badge.textContent = `${items.length} ${items.length === 1 ? 'Mistake' : 'Mistakes'}`;
+      if (!items.length) {
+        list.innerHTML = `<div class="text-[11px] text-stone-500 bg-white/70 rounded-xl p-2.5 border border-rose-100">Abhi Galti Diary khaali hai—shabaash! Mock test mein koi sawal galat hone par woh yahan save hoga.</div>`;
+        btn.classList.add('hidden');
+        return;
+      }
+      btn.classList.remove('hidden');
+      list.innerHTML = items.slice(0, 3).map(m => `
+        <div class="bg-white rounded-xl p-2.5 border border-rose-100 text-[11px]">
+          <div class="font-bold text-indigo-950">${escapeHtml(m.q)}</div>
+          <div class="text-emerald-700 font-semibold mt-0.5">Correct: ${escapeHtml(m.opts[m.ans])} • Cleared streak: ${m.streak || 0}/2</div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('retestMistakesBtn').addEventListener('click', () => {
+      const items = (state.mistakes || []).slice(0, 10);
+      if (!items.length) return;
+      clearInterval(quizTimerInterval);
+      activeQuiz = {
+        mode: 'galti',
+        modeLabel: 'Galti Diary Re-Test',
+        subject: 'Mistakes Only',
+        questions: items,
+        index: 0,
+        answers: [],
+        secondsLeft: items.length * 60
+      };
+      document.getElementById('testSetupView').classList.add('hidden');
+      document.getElementById('testResultView').classList.add('hidden');
+      document.getElementById('testActiveView').classList.remove('hidden');
+      document.getElementById('activeTestTitle').textContent = activeQuiz.modeLabel;
+      renderActiveQuestion();
+      updateTimerText();
+      quizTimerInterval = setInterval(() => {
+        if (!activeQuiz) { clearInterval(quizTimerInterval); return; }
+        activeQuiz.secondsLeft--;
+        updateTimerText();
+        if (activeQuiz.secondsLeft <= 0) { clearInterval(quizTimerInterval); finishTest(); }
+      }, 1000);
+    });
+
+    // Smart Exam Rescue Mode
+    function updateRescuePlan() {
+      const mins = document.getElementById('rescueMinutesSelect').value;
+      const dateVal = document.getElementById('rescueExamDate').value;
+      state.rescueExamDate = dateVal;
+      saveState();
+
+      const badge = document.getElementById('rescueDaysBadge');
+      if (dateVal) {
+        const diff = Math.ceil((new Date(dateVal) - new Date(new Date().toISOString().slice(0, 10))) / (1000 * 60 * 60 * 24));
+        badge.textContent = diff > 0 ? `${diff} days left` : (diff === 0 ? 'Exam Today!' : 'Date Passed');
+      } else {
+        badge.textContent = `${mins} min Sprint`;
+      }
+
+      const cls = state.profile.cls;
+      const isSenior = cls === '11' || cls === '12';
+      const st = state.profile.stream || 'PCM';
+      const subj = isSenior ? (st === 'PCB' ? 'Biology' : 'Physics') : 'Maths';
+      const list = ((CHAPTER_DB[cls] || {})[subj] || []);
+      const idx = list.findIndex((_, i) => !state.watchedIds.includes(`ch_${cls}_${subj}_${i + 1}`));
+      const pickIdx = idx >= 0 ? idx : 0;
+      const chName = list[pickIdx] || 'Core Revision';
+
+      document.getElementById('rescuePlanOutput').innerHTML =
+        `<strong>${mins} Min Smart Plan (${subj}):</strong><br>` +
+        `1. First ${Math.round(Number(mins) * 0.6)} min: <strong>Ch ${pickIdx + 1}: ${escapeHtml(chName)}</strong> key formulas & concept.<br>` +
+        `2. Last ${Math.round(Number(mins) * 0.4)} min: 3-Question quick drill + Galti Diary check.`;
+    }
+    if (state.rescueExamDate) {
+      document.getElementById('rescueExamDate').value = state.rescueExamDate;
+    }
+    document.getElementById('generateRescueBtn').addEventListener('click', () => {
+      updateRescuePlan();
+      showToast('Aapka Rescue Plan taiyar hai!');
+    });
+    document.getElementById('startRescueQuizBtn').addEventListener('click', () => {
+      switchView('tests');
+      startTest('chapter', 'Mixed', 3);
+    });
+
+    // AI Mode Switcher
+    function syncAiModeButtons() {
+      document.querySelectorAll('.ai-mode-btn').forEach(b => {
+        const active = b.dataset.aiMode === state.aiMode;
+        b.className = `ai-mode-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition ${active ? 'bg-indigo-900 text-white border-indigo-900 shadow' : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'}`;
+      });
+    }
+    document.addEventListener('click', (e) => {
+      const mb = e.target.closest('.ai-mode-btn');
+      if (mb) {
+        state.aiMode = mb.dataset.aiMode;
+        saveState();
+        syncAiModeButtons();
+        showToast(state.aiMode === 'examiner' ? 'Board Examiner Mode ON' : state.aiMode === 'feynman' ? 'Mujhe Padhao Mode ON' : 'Tutor Mode ON');
+      }
+    });
+    syncAiModeButtons();
+
+    // 1-Tap Weekly WhatsApp Report Card
+    document.getElementById('shareWeeklyReportBtn').addEventListener('click', async () => {
+      const p = state.profile;
+      const isSenior = p.cls === '11' || p.cls === '12';
+      const totalTests = state.testHistory.length;
+      const avgAcc = totalTests ? Math.round(state.testHistory.reduce((a, t) => a + t.pct, 0) / totalTests) : 0;
+      const report =
+`📚 Saraswati Weekly Progress Report
+Name: ${p.name || 'Student'}${p.school ? `\nSchool: ${p.school}` : ''}
+Class: ${p.cls}${isSenior ? ` (${p.stream || 'PCM'})` : ''} • ${p.board}
+✅ Chapters Done: ${state.watchedIds.length}
+📝 Mock Tests Taken: ${totalTests}
+🎯 Avg Accuracy: ${avgAcc}%
+🔥 Daily Score: ${state.dailyScore} | Streak: ${state.streakDays} day(s)
+📓 Galti Diary Pending: ${(state.mistakes || []).length} question(s)
+
+Study free: https://jagritsinha380-dot.github.io/Sarswati-app/
+Made by Ansh Kumar Sinha`;
+
+      const pre = document.getElementById('weeklyReportPreview');
+      pre.textContent = report;
+      pre.classList.remove('hidden');
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(report);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = report;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        showToast('Report copied! WhatsApp par paste karein');
+      } catch {
+        showToast('Report niche ready hai—copy karein');
+      }
+    });
+
+
+    // ---------- v7: ROTATE / LANDSCAPE VIDEO MODE ----------
+    async function enterLandscapeVideo() {
+      const box = document.getElementById('inAppYtFrameBox');
+      const exitBtn = document.getElementById('exitRotateBtn');
+      if (!box) return;
+      // Try native fullscreen + landscape orientation lock first
+      try {
+        if (box.requestFullscreen) {
+          await box.requestFullscreen();
+        } else if (box.webkitRequestFullscreen) {
+          await box.webkitRequestFullscreen();
+        }
+        if (screen.orientation && screen.orientation.lock) {
+          await screen.orientation.lock('landscape');
+        }
+        showToast('Rotate mode ON — full horizontal view!');
+        return;
+      } catch {
+        // Fallback: CSS 90-degree rotated fullscreen player (works on all Android browsers)
+      }
+      box.classList.add('video-rotated-fallback');
+      exitBtn.classList.remove('hidden');
+      showToast('Horizontal Rotate Mode ON');
+    }
+
+    function exitLandscapeVideo() {
+      const box = document.getElementById('inAppYtFrameBox');
+      const exitBtn = document.getElementById('exitRotateBtn');
+      if (box) box.classList.remove('video-rotated-fallback');
+      if (exitBtn) exitBtn.classList.add('hidden');
+      try {
+        if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+        if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+      } catch {}
+    }
+
+    document.getElementById('rotateYtBtn').addEventListener('click', enterLandscapeVideo);
+    document.getElementById('exitRotateBtn').addEventListener('click', exitLandscapeVideo);
+
+    // ---------- v7: FULL BOARD / PRE-BOARD EXAM PAPER GENERATOR (2026-27) ----------
+    document.getElementById('generateBoardPaperBtn').addEventListener('click', () => {
+      const cls = state.profile.cls;
+      const board = state.profile.board;
+      const subj = document.getElementById('paperSubjectSelect').value;
+      const mins = Number(document.getElementById('paperDurationSelect').value);
+      const isPractical70 = ['Physics', 'Chemistry', 'Biology'].includes(subj) && (cls === '11' || cls === '12');
+      const maxMarks = mins === 60 ? 25 : (mins === 120 ? 50 : (isPractical70 ? 70 : 80));
+
+      const chapters = ((CHAPTER_DB[cls] || {})[subj] || ((CHAPTER_DB[cls] || {})['Maths'] || ['Core Chapters']));
+      const pick = (i) => chapters[i % chapters.length];
+
+      const secA = mins === 60
+        ? { title: 'Section A — Objective MCQs (5 × 1 = 5 Marks)', items: [
+            `MCQ from Ch 1: ${pick(0)} (definition/formula based).`,
+            `MCQ from Ch 2: ${pick(1)} (numerical/conceptual).`,
+            `MCQ from Ch 3: ${pick(2)} (application based).`,
+            `Assertion–Reason question from ${pick(0)}.`,
+            `Assertion–Reason question from ${pick(1)}.`
+          ]}
+        : { title: `Section A — MCQs & Assertion-Reason (${isPractical70 ? '16 × 1 = 16' : '20 × 1 = 20'} Marks)`, items: [
+            `Q1–Q${isPractical70 ? 12 : 16}: NCERT concept & competency-based MCQs covering ${pick(0)}, ${pick(1)}, ${pick(2)}, ${pick(3)}.`,
+            `Q${isPractical70 ? 13 : 17}–Q${isPractical70 ? 16 : 20}: Assertion (A) & Reason (R) questions from ${pick(4)} & ${pick(5)}.`
+          ]};
+
+      const secB = { title: `Section B — Very Short Answer (${mins === 60 ? '3 × 2 = 6' : '5 × 2 = 10'} Marks)`, items: [
+        `State key law/property & unit from ${pick(0)}.`,
+        `Solve 2-mark direct numerical/proof from ${pick(2)}.`,
+        `Write balanced equation / short difference from ${pick(3)}.`
+      ]};
+      const secC = { title: `Section C — Short Answer (${mins === 60 ? '2 × 3 = 6' : (isPractical70 ? '7 × 3 = 21' : '6 × 3 = 18')} Marks)`, items: [
+        `Explain concept with labelled diagram / graph from ${pick(1)}.`,
+        `3-mark derivation or multi-step numerical from ${pick(4)}.`,
+        `Board-style application question from ${pick(5)}.`
+      ]};
+      const secD = { title: `Section D — Long Answer (${mins === 60 ? '1 × 4 = 4' : (isPractical70 ? '3 × 5 = 15' : '4 × 5 = 20')} Marks)`, items: [
+        `Detailed explanation / derivation / proof with internal choice from ${pick(0)} or ${pick(2)}.`,
+        `High-weightage 5-mark numerical/essay from ${pick(3)} or ${pick(4)}.`
+      ]};
+      const secE = { title: `Section E — Case-Study / Source-Based (${mins === 60 ? '1 × 4 = 4' : (isPractical70 ? '2 × 4 = 8' : '3 × 4 = 12')} Marks)`, items: [
+        `Read the real-life passage based on ${pick(1)} & answer sub-questions (i), (ii), (iii).`,
+        `Data/graph interpretation case study from ${pick(5)}.`
+      ]};
+
+      const out = document.getElementById('boardPaperOutput');
+      out.classList.remove('hidden');
+      out.innerHTML = `
+        <div class="border-b border-stone-200 pb-2 text-center">
+          <div class="text-[11px] font-bold uppercase text-amber-800">${escapeHtml(board)} • Latest 2026–27 Syllabus Pattern</div>
+          <div class="text-sm font-extrabold text-indigo-950">Class ${cls} ${escapeHtml(subj)} — ${mins === 60 ? 'Unit Test' : (mins === 120 ? 'Pre-Board Paper' : 'Full Board Model Paper')}</div>
+          <div class="text-[11px] font-semibold text-stone-600 mt-0.5">Time Allowed: ${mins / 60} Hour(s) • Maximum Marks: ${maxMarks} • Made by Ansh Kumar Sinha</div>
+        </div>
+        ${[secA, secB, secC, secD, secE].map(sec => `
+          <div>
+            <div class="text-xs font-extrabold text-indigo-900 mb-1">${sec.title}</div>
+            <ul class="list-disc pl-5 space-y-0.5 text-[11px] text-stone-700">
+              ${sec.items.map(i => `<li>${escapeHtml(i)}</li>`).join('')}
+            </ul>
+          </div>
+        `).join('')}
+        <div class="flex gap-2 pt-2 no-print">
+          <button type="button" id="startPaperTimerBtn" class="flex-1 py-2 rounded-xl bg-indigo-900 text-white text-[11px] font-bold">Start ${mins / 60}-Hr Timer Quiz</button>
+          <button type="button" id="printBoardPaperBtn" class="px-3.5 py-2 rounded-xl border border-stone-300 bg-stone-50 text-stone-800 text-[11px] font-bold">Print / PDF</button>
+        </div>
+      `;
+      document.getElementById('printBoardPaperBtn').addEventListener('click', () => window.print());
+      document.getElementById('startPaperTimerBtn').addEventListener('click', () => {
+        startTest('preboard', subj, mins === 60 ? 12 : (mins === 120 ? 20 : 30), mins);
+      });
+      showToast(`${maxMarks}-Mark Paper Pattern Ready!`);
     });
 
     // ---------- INIT ----------

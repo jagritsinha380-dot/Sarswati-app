@@ -1,8 +1,9 @@
-# Saraswati: Goddess of Education (v5)
+# Saraswati: Goddess of Education (v7 — Complete Board Edition)
 
 **Made by Ansh Kumar Sinha**  
 © 2026 Ansh Kumar Sinha — Free Learning App for Class 6–12 (PCM/PCB), CBSE, UP Board & ICSE.
 
-## नए अपडेट्स (v5)
-- **Auto In-App YouTube Player (No Link Paste!):** ऐप में **Lectures → YT Key** में अपनी फ्री YouTube Data API v3 key (HTTP referrer restricted) डालने पर किसी भी चैप्टर के `Watch` बटन पर टैप करते ही #1 वीडियो **सीधे ऐप के अंदर** प्ले होता है (और cache होकर अगली बार 0 quota लेता है)!
-- **Photo/Image AI Doubt Solver** (Gemini Vision) + **Chapter-wise NCERT Lectures (6–12 PCM/PCB)** + **Mock Tests / Pre-Boards** + **Analytics Dashboard**।
+## नए अपडेट्स (v7)
+- **Rotate / Landscape Mode:** इन-ऐप YouTube प्लेयर में **Rotate** बटन जोड़ा गया है ताकि वीडियो फुल हॉरिजॉन्टल (लैंडस्केप) व्यू में देखी जा सके।
+- **1–3 Hour Mock Test & Pre-Board Timer:** 1 घंटा (Unit Test), 2 घंटा (Half-Yearly/Pre-Board), और 3 घंटा (Full Board Pattern) लाइव `H:MM:SS` टाइमर।
+- **Full Board / Pre-Board Paper Generator (2026–27):** Section A (MCQ/AR), B (2M), C (3M), D (5M), E (Case Study 4M) ब्लूप्रिंट + **Print / Save PDF** बटन।
