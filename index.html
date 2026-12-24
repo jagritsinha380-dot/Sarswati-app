@@ -117,7 +117,7 @@
   <div id="aiKeyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/70 backdrop-blur-sm p-4">
     <div class="w-full max-w-md bg-white rounded-3xl p-6 shadow-2xl border border-indigo-100 animate-fade">
       <div class="flex items-center justify-between mb-3">
-        <h3 class="text-base font-extrabold text-indigo-950">AI Doubt Solver Settings</h3>
+        <h3 class="text-base font-extrabold text-indigo-950">API Keys Settings (Local & Safe)</h3>
         <button type="button" id="closeAiKeyBtn" class="p-1.5 rounded-lg text-stone-500 hover:bg-stone-100">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
@@ -125,8 +125,11 @@
       <p class="text-xs text-stone-600 leading-relaxed mb-4">
         Default roop se <strong>Built-in Study Helper</strong> free aur offline chalta hai. Agar aapko live AI (koi bhi sawaal) chahiye, to aap apni free Gemini API key (Google AI Studio se) yahan paste kar sakte hain—yeh sirf aapke phone mein save hoti hai, GitHub par nahi jaati.
       </p>
-      <label for="geminiApiKeyInput" class="block text-xs font-semibold text-stone-700 mb-1.5">Optional Gemini API Key</label>
+      <label for="geminiApiKeyInput" class="block text-xs font-semibold text-stone-700 mb-1.5">Optional Gemini API Key (AI Doubt + Photo)</label>
       <input id="geminiApiKeyInput" type="password" placeholder="AIza..."
+        class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-3" />
+      <label for="ytApiKeyInput" class="block text-xs font-semibold text-stone-700 mb-1.5">Optional YouTube Data API v3 Key (Auto In-App Play)</label>
+      <input id="ytApiKeyInput" type="password" placeholder="AIza... (restrict to your github.io URL)"
         class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-4" />
       <div class="flex gap-2">
         <button type="button" id="clearAiKeyBtn" class="py-2.5 px-4 rounded-xl border border-rose-200 text-rose-700 text-xs font-bold hover:bg-rose-50">Clear Key</button>
@@ -279,7 +282,10 @@
           <div class="text-xs font-extrabold text-indigo-950 flex items-center gap-1.5">
             <i data-lucide="monitor-play" class="w-4 h-4 text-rose-600"></i> Play YouTube Video Inside App
           </div>
-          <button type="button" id="closeInAppPlayerBtn" class="hidden text-[11px] font-bold text-rose-600 hover:underline">Close Player</button>
+          <div class="flex items-center gap-2">
+            <button type="button" id="openYtKeyBtn" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-indigo-200 text-indigo-800 hover:bg-indigo-100">YT Key</button>
+            <button type="button" id="closeInAppPlayerBtn" class="hidden text-[11px] font-bold text-rose-600 hover:underline">Close Player</button>
+          </div>
         </div>
         <form id="inAppYtForm" class="flex gap-2">
           <input id="inAppYtInput" type="text" placeholder="Koi bhi YouTube video ya playlist link paste karein..."
@@ -601,6 +607,8 @@
         streakDays: 1,
         lastActiveDate: new Date().toISOString().slice(0, 10),
         aiApiKey: '',
+        ytApiKey: '',
+        videoCache: {},
         subjectStats: {
           Maths: { right: 0, total: 0 },
           Physics: { right: 0, total: 0 },
@@ -1076,7 +1084,7 @@
             <button type="button" data-watch-id="${lec.id}" class="watch-toggle-btn px-3 py-2 rounded-xl text-[11px] font-bold border transition ${watched ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-white border-stone-300 text-stone-700 hover:bg-stone-50'}">
               ${watched ? '✓ Watched' : 'Mark Done'}
             </button>
-            <a href="${url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm">
+            <a href="${url}" target="_blank" rel="noopener noreferrer" data-autoplay-query="${escapeHtml(lec.query(cls, board))}" data-autoplay-label="${escapeHtml(`${lec.subject}: ${lec.title}`)}" class="auto-watch-btn px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm">
               <i data-lucide="play" class="w-3.5 h-3.5"></i> Watch
             </a>
           </div>
@@ -1126,7 +1134,7 @@
             <button type="button" data-watch-id="${escapeHtml(cid)}" class="watch-toggle-btn px-3 py-1.5 rounded-xl text-[11px] font-bold border transition ${watched ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-white border-stone-300 text-stone-700 hover:bg-stone-50'}">
               ${watched ? '✓ Done' : 'Mark Done'}
             </button>
-            <a href="${url}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm">
+            <a href="${url}" target="_blank" rel="noopener noreferrer" data-autoplay-query="${escapeHtml(`Class ${cls} ${board} ${subj} Chapter ${chNum} ${chName} full chapter lecture`)}" data-autoplay-label="${escapeHtml(`Ch ${chNum}: ${chName}`)}" class="auto-watch-btn px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm">
               <i data-lucide="play" class="w-3.5 h-3.5"></i> Watch
             </a>
           </div>
@@ -1629,12 +1637,15 @@
       handleDoubtSubmit(val);
     });
 
-    document.getElementById('openAiKeyBtn').addEventListener('click', () => {
+    function openApiKeysModal() {
       document.getElementById('geminiApiKeyInput').value = state.aiApiKey || '';
+      document.getElementById('ytApiKeyInput').value = state.ytApiKey || '';
       const m = document.getElementById('aiKeyModal');
       m.classList.remove('hidden');
       m.classList.add('flex');
-    });
+    }
+    document.getElementById('openAiKeyBtn').addEventListener('click', openApiKeysModal);
+    document.getElementById('openYtKeyBtn').addEventListener('click', openApiKeysModal);
     document.getElementById('closeAiKeyBtn').addEventListener('click', () => {
       const m = document.getElementById('aiKeyModal');
       m.classList.add('hidden');
@@ -1642,6 +1653,7 @@
     });
     document.getElementById('saveAiKeyBtn').addEventListener('click', () => {
       state.aiApiKey = document.getElementById('geminiApiKeyInput').value.trim();
+      state.ytApiKey = document.getElementById('ytApiKeyInput').value.trim();
       saveState();
       const m = document.getElementById('aiKeyModal');
       m.classList.add('hidden');
@@ -1651,7 +1663,9 @@
     });
     document.getElementById('clearAiKeyBtn').addEventListener('click', () => {
       state.aiApiKey = '';
+      state.ytApiKey = '';
       document.getElementById('geminiApiKeyInput').value = '';
+      document.getElementById('ytApiKeyInput').value = '';
       saveState();
       renderChat();
       showToast('API key removed');
@@ -1797,6 +1811,68 @@
         wrap.classList.add('flex');
       };
       reader.readAsDataURL(file);
+    });
+
+
+    // ---------- AUTO SEARCH & PLAY INSIDE APP (v5 - YouTube Data API v3) ----------
+    async function autoPlayQueryInApp(searchQuery, label, fallbackUrl) {
+      if (currentView !== 'lectures') switchView('lectures');
+      const cacheKey = searchQuery.toLowerCase();
+      if (!state.videoCache) state.videoCache = {};
+
+      // Use cached videoId first (0 API quota!)
+      if (state.videoCache[cacheKey]) {
+        const vid = state.videoCache[cacheKey];
+        openInAppYt({
+          id: vid,
+          embedUrl: `https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0`,
+          rawUrl: `https://youtu.be/${vid}`,
+          label
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('Playing inside app (cached)');
+        return;
+      }
+
+      if (!state.ytApiKey) {
+        window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+        showToast('App ke andar auto-play ke liye YT Key add karein');
+        return;
+      }
+
+      showToast('Best lecture dhoondh raha hoon...');
+      try {
+        const apiUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&order=viewCount&maxResults=1&q=${encodeURIComponent(searchQuery)}&key=${encodeURIComponent(state.ytApiKey)}`;
+        const resp = await fetch(apiUrl);
+        const data = await resp.json();
+        const vid = data?.items?.[0]?.id?.videoId;
+        if (vid) {
+          state.videoCache[cacheKey] = vid;
+          saveState();
+          openInAppYt({
+            id: vid,
+            embedUrl: `https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0`,
+            rawUrl: `https://youtu.be/${vid}`,
+            label
+          });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          showToast('Best lecture app ke andar play ho raha hai!');
+        } else {
+          window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+          showToast('API key/quota check karein — YouTube tab khola gaya');
+        }
+      } catch {
+        window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+        showToast('Network error — YouTube tab khola gaya');
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const autoBtn = e.target.closest('.auto-watch-btn');
+      if (autoBtn && (state.ytApiKey || (state.videoCache && state.videoCache[(autoBtn.dataset.autoplayQuery || '').toLowerCase()]))) {
+        e.preventDefault();
+        autoPlayQueryInApp(autoBtn.dataset.autoplayQuery, autoBtn.dataset.autoplayLabel || 'Lecture', autoBtn.href);
+      }
     });
 
     // ---------- INIT ----------
