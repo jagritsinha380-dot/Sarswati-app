@@ -2977,7 +2977,282 @@ Made by Ansh Kumar Sinha`;
     }
     if (window.lucide) lucide.createIcons();
   
-      // === SARASWATI v10 FLAGSHIP CONTROLLERS ===
+      
+    // v10/v11 controllers initialized at document end after all modal elements.
+  </script>
+
+  <!-- Floating AI Guru Bubble -->
+  <button type="button" id="fabAiGuruBtn" class="fab-ai-guru" title="Ask Veda AI Guru">
+    <svg viewBox="0 0 24 24" class="w-6 h-6 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" fill="rgba(251,191,36,0.28)"/>
+      <path d="M6 19.5c2-1 4-1.5 6-1.5s4 .5 6 1.5"/>
+    </svg>
+  </button>
+
+  <!-- Slide-out App Menu Drawer -->
+  <div id="appDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="drawerBackdrop" class="drawer-backdrop absolute inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+    <aside class="relative w-72 max-w-[82vw] h-full bg-white shadow-2xl flex flex-col animate-fade">
+      <div class="bg-[#0b1120] text-white p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div class="text-sm font-black tracking-tight text-amber-300">Saraswati Pro</div>
+          <button type="button" id="closeDrawerBtn" class="p-1 rounded-lg hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="text-base font-extrabold" id="drawerStudentName">Student</div>
+        <div class="text-xs text-slate-300 mt-0.5" id="drawerProfileMeta">Class 10 • CBSE</div>
+        <div class="flex items-center gap-2 mt-3 text-[11px] font-bold">
+          <span class="px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300">🔥 <span id="drawerStreak">1</span>d Streak</span>
+          <span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300">⬡ <span id="drawerXp">120</span> XP</span>
+        </div>
+      </div>
+      <nav class="flex-1 overflow-y-auto p-3 space-y-1 text-sm font-semibold text-slate-700">
+        <button type="button" data-drawer-action="profile" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100"><i data-lucide="user-pen" class="w-4 h-4 text-slate-500"></i>Edit Profile & School</button>
+        <button type="button" data-drawer-action="books" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100"><i data-lucide="book-open-text" class="w-4 h-4 text-indigo-600"></i>Digital NCERT Books</button>
+        <button type="button" data-drawer-action="catchup" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100"><i data-lucide="chevrons-right" class="w-4 h-4 text-emerald-600"></i>CatchUp Backlog Planner</button>
+        <button type="button" data-drawer-action="community" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100"><i data-lucide="users" class="w-4 h-4 text-purple-600"></i>Student Community</button>
+        <button type="button" data-drawer-action="meter" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100"><i data-lucide="gauge" class="w-4 h-4 text-cyan-600"></i>Preparation Meter</button>
+        <button type="button" data-drawer-action="keys" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100"><i data-lucide="key-round" class="w-4 h-4 text-amber-600"></i>YouTube & AI Keys</button>
+        <button type="button" data-drawer-action="share" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100"><i data-lucide="share-2" class="w-4 h-4 text-blue-600"></i>Share App Link</button>
+      </nav>
+      <div class="p-4 border-t border-slate-100 text-[11px] text-center text-slate-500">
+        © 2026 • Made by <strong class="text-slate-900">Ansh Kumar Sinha</strong>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Gift / Daily Reward Modal -->
+  <div id="giftModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl p-6 shadow-2xl text-center animate-fade">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-3">
+        <i data-lucide="gift" class="w-8 h-8"></i>
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900">Daily Study Reward</h3>
+      <p class="text-xs text-slate-600 mt-1">Roz app kholne aur padhne par free XP points aur streak badge milta hai!</p>
+      <div class="my-4 p-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-extrabold text-slate-800">
+        Total XP: <span id="giftTotalXp" class="text-blue-600">120</span> • Streak: <span id="giftStreak" class="text-orange-600">1 day</span>
+      </div>
+      <button type="button" id="claimGiftBtn" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm font-extrabold shadow transition">
+        Claim +50 XP Today
+      </button>
+      <button type="button" data-close-modal="giftModal" class="mt-2.5 w-full py-2 text-xs font-bold text-slate-500">Close</button>
+    </div>
+  </div>
+
+  <!-- Notifications Modal -->
+  <div id="notifModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl p-5 shadow-2xl animate-fade">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2"><i data-lucide="bell" class="w-4 h-4 text-rose-500"></i>Updates & Alerts</h3>
+        <button type="button" data-close-modal="notifModal" class="p-1.5 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div class="p-3 rounded-2xl bg-rose-50 border border-rose-100">
+          <div class="font-extrabold text-rose-700">LIVE TODAY • 05:45 PM</div>
+          <div class="text-slate-700 mt-0.5">Long Chapter-wise Physics Lecture with 10 top teachers options ready!</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-blue-50 border border-blue-100">
+          <div class="font-extrabold text-blue-700">NEW IN v10</div>
+          <div class="text-slate-700 mt-0.5">Digital Books, CatchUp Backlog Planner, Community Wall, Prep Meter aur XP Rewards add ho chuke hain!</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
+          <div class="font-extrabold text-emerald-700">EXAM TIP</div>
+          <div class="text-slate-700 mt-0.5">Har chapter ke baad kam se kam 1 mock test dekar Galti Diary revise karein.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Digital Books Modal -->
+  <div id="booksModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl p-5 shadow-2xl max-h-[85vh] overflow-y-auto animate-fade">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-extrabold text-slate-900">Digital Books & Formula Sheets</h3>
+        <button type="button" data-close-modal="booksModal" class="p-1.5 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-indigo-950 text-white mb-3 hover:bg-indigo-900 transition">
+        <div>
+          <div class="text-xs font-extrabold">Official NCERT Textbooks (PDF)</div>
+          <div class="text-[11px] text-amber-200 mt-0.5">Class 6th to 12th • Free Official Download</div>
+        </div>
+        <i data-lucide="external-link" class="w-4 h-4 text-amber-300"></i>
+      </a>
+      <div class="space-y-2.5 text-xs">
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="font-extrabold text-slate-900">Physics Key Formulas</div>
+          <div class="text-slate-600 mt-1 font-mono text-[11px]">v = u + at | s = ut + ½at² | F = ma | W = F·d·cosθ | V = IR | P = VI | n₁sin i = n₂sin r</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="font-extrabold text-slate-900">Chemistry Essentials</div>
+          <div class="text-slate-600 mt-1 font-mono text-[11px]">n = m/M | PV = nRT | pH = -log[H⁺] | ΔG = ΔH - TΔS | E°cell = E°cathode - E°anode</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="font-extrabold text-slate-900">Maths Identities</div>
+          <div class="text-slate-600 mt-1 font-mono text-[11px]">sin²θ + cos²θ = 1 | (a+b)² = a² + 2ab + b² | d/dx(xⁿ) = nxⁿ⁻¹ | ∫xⁿdx = xⁿ⁺¹/(n+1) + C</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="font-extrabold text-slate-900">Biology Quick Recall</div>
+          <div class="text-slate-600 mt-1">Mitochondria = ATP House • DNA → mRNA (Transcription) → Protein (Translation) • Mendel Ratio 9:3:3:1</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Community Modal -->
+  <div id="communityModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl p-5 shadow-2xl max-h-[85vh] flex flex-col animate-fade">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-extrabold text-slate-900">Student Community Wall</h3>
+        <button type="button" data-close-modal="communityModal" class="p-1.5 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="flex gap-2 mb-3">
+        <input id="communityPostInput" type="text" maxlength="160" placeholder="Share a study tip or ask a doubt..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-purple-500" />
+        <button type="button" id="communityPostBtn" class="px-3.5 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold">Post</button>
+      </div>
+      <div id="communityPostsList" class="flex-1 overflow-y-auto space-y-2.5 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- CatchUp Backlog Planner Modal -->
+  <div id="catchUpModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl p-5 shadow-2xl max-h-[85vh] overflow-y-auto animate-fade">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-extrabold text-slate-900">CatchUp • Backlog Destroyer</h3>
+        <button type="button" data-close-modal="catchUpModal" class="p-1.5 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 mb-3">
+        <div>
+          <label class="block text-[10.5px] font-bold text-slate-600 mb-1">Pending Chapters</label>
+          <input id="catchUpChapters" type="number" min="1" max="30" value="6" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
+        </div>
+        <div>
+          <label class="block text-[10.5px] font-bold text-slate-600 mb-1">Target Days</label>
+          <input id="catchUpDays" type="number" min="1" max="30" value="6" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
+        </div>
+      </div>
+      <button type="button" id="generateCatchUpBtn" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow mb-3">
+        Generate Free CatchUp Plan
+      </button>
+      <div id="catchUpPlanList" class="space-y-2 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Preparation Meter Modal -->
+  <div id="prepMeterModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl p-6 shadow-2xl text-center animate-fade">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-base font-extrabold text-slate-900">Preparation Meter</h3>
+        <button type="button" data-close-modal="prepMeterModal" class="p-1.5 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="meterRing" class="meter-ring w-36 h-36 mx-auto my-4 flex items-center justify-center" style="--pct: 42%">
+        <div class="w-full h-full rounded-full bg-white flex flex-col items-center justify-center">
+          <div id="meterPercentText" class="text-3xl font-black text-slate-900">42%</div>
+          <div id="meterLevelText" class="text-[10px] font-extrabold text-blue-600 uppercase tracking-wider">Rising Scholar</div>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-left text-xs mt-3">
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-slate-500">Lectures Done</div>
+          <div id="meterLectures" class="font-extrabold text-slate-900 text-sm">0</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-slate-500">Tests Taken</div>
+          <div id="meterTests" class="font-extrabold text-slate-900 text-sm">0</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-slate-500">Streak Days</div>
+          <div id="meterStreak" class="font-extrabold text-orange-600 text-sm">1 day</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-slate-500">Total XP</div>
+          <div id="meterXp" class="font-extrabold text-blue-600 text-sm">120 XP</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Concept Lab / Interactive Revision Flashcards Modal (v11) -->
+  <div id="flashcardsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3">
+    <div class="w-full max-w-md bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh] animate-fade">
+      <div class="px-4 pt-3 pb-2 border-b border-slate-100">
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" data-close-modal="flashcardsModal" class="p-1.5 rounded-lg hover:bg-slate-100"><i data-lucide="chevron-left" class="w-5 h-5 text-slate-700"></i></button>
+          <div class="text-center min-w-0">
+            <div id="fcHeaderTitle" class="text-xs font-extrabold text-slate-900 truncate">Concept Flashcards</div>
+            <div id="fcCounter" class="text-[10.5px] font-bold text-slate-500">1 / 6</div>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">+10 XP</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-2">
+          <div id="fcProgressBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 16%"></div>
+        </div>
+      </div>
+
+      <div id="fcBody" class="p-5 flex-1 overflow-y-auto space-y-3"></div>
+
+      <div class="p-3.5 border-t border-slate-100 flex items-center justify-between gap-2 bg-slate-50">
+        <button type="button" id="fcPrevBtn" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">← Prev</button>
+        <button type="button" id="fcSourceVidBtn" class="px-3 py-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-800 hover:bg-indigo-100">▶ Source Video</button>
+        <button type="button" id="fcNextBtn" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Anti-Cheat Auto-Submit Modal (v11) -->
+  <div id="antiCheatEndedModal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl p-6 shadow-2xl text-center border-2 border-rose-500 animate-fade">
+      <div class="w-16 h-16 mx-auto rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-3">
+        <i data-lucide="shield-x" class="w-8 h-8"></i>
+      </div>
+      <h3 class="text-lg font-black text-rose-700">Exam Auto-Submitted!</h3>
+      <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+        Test ke dauran aapne <strong>app / tab chhoda</strong> tha. Anti-cheat rule ke tahat exam wahin rok diya gaya hai aur <strong>sirf ab tak ke solved questions ke marks</strong> jode gaye hain.
+      </p>
+      <div id="antiCheatScoreText" class="my-4 p-3 rounded-2xl bg-rose-50 border border-rose-200 text-sm font-extrabold text-rose-900">Score Locked</div>
+      <button type="button" data-close-modal="antiCheatEndedModal" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">View Result & Galti Diary</button>
+    </div>
+  </div>
+
+
+
+  <!-- Floating Yellow-Star AI Assistant Sheet (v12 — Works Over ANY Screen) -->
+  <div id="floatingAiModal" class="fixed inset-0 z-[85] hidden items-end sm:items-center justify-center bg-slate-950/65 backdrop-blur-xs p-0 sm:p-4">
+    <div class="w-full max-w-md bg-[#0b1120] text-white rounded-t-3xl sm:rounded-3xl p-4 shadow-2xl border border-amber-400/40 max-h-[85vh] flex flex-col animate-fade">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-amber-400/20 border border-amber-400 flex items-center justify-center text-amber-300 font-black">✦</div>
+          <div>
+            <div class="text-sm font-extrabold text-amber-300 leading-tight">Saraswati AI Guru</div>
+            <div class="text-[10px] text-slate-300">Live Class Doubt + App Helper</div>
+          </div>
+        </div>
+        <button type="button" data-close-modal="floatingAiModal" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300">✕</button>
+      </div>
+
+      <div class="flex gap-1.5 overflow-x-auto py-2.5">
+        <button type="button" data-fab-q="App ke sare features kaise use karein?" class="shrink-0 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[10px] font-bold text-amber-200">App Guide</button>
+        <button type="button" data-fab-q="Mock test aur anti-cheat kaise kaam karta hai?" class="shrink-0 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[10px] font-bold text-sky-200">Mock Test</button>
+        <button type="button" data-fab-q="Backlog CatchUp aur Flashcards kaise chalayein?" class="shrink-0 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[10px] font-bold text-emerald-200">CatchUp</button>
+        <button type="button" data-fab-q="YouTube aur Gemini API key kahan daalein?" class="shrink-0 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[10px] font-bold text-rose-200">API Keys</button>
+      </div>
+
+      <div id="fabAiChatLog" class="flex-1 overflow-y-auto space-y-2 pr-1 text-xs leading-relaxed min-h-[160px] max-h-[42vh]">
+        <div class="p-2.5 rounded-2xl bg-white/10 text-slate-100">
+          Namaste Ansh! Main <strong>Saraswati AI Guru</strong> hoon. Mujhse <strong>live class ke doubts</strong> ya <strong>app ke kisi bhi feature</strong> ke baare mein pooch sakte hain — bina page chhode!
+        </div>
+      </div>
+
+      <form id="fabAiForm" class="flex gap-2 pt-3 border-t border-white/10 mt-2">
+        <input id="fabAiInput" type="text" placeholder="Doubt ya app ke baare mein puchhein..." class="flex-1 px-3 py-2.5 rounded-xl bg-white/10 border border-white/20 text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-amber-400" />
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold">Ask</button>
+      </form>
+      <button type="button" id="fabOpenFullDoubtBtn" class="mt-2 w-full py-1.5 text-[11px] font-bold text-amber-300/90 hover:underline">Open Full Veda AI (Photo Upload) →</button>
+    </div>
+  </div>
+
+  <script>
+    (function initSaraswatiV12() {
+// === SARASWATI v10 FLAGSHIP CONTROLLERS ===
       const BATCH_NAMES = [
         'Saraswati Prarambh 2027',
         'Saraswati Vidya 2027',
@@ -3469,239 +3744,104 @@ Made by Ansh Kumar Sinha`;
 
       renderSubjectsProgress();
 
+      // === v12 UPGRADE: YELLOW STAR FLOATING AI SHEET (INSTANT OVERLAY) ===
+      function getAppHelpAnswer(q) {
+        const lq = q.toLowerCase();
+        if (lq.includes('api') || lq.includes('key') || lq.includes('youtube') || lq.includes('gemini')) {
+          return '<strong>API Keys Setup:</strong> Upar Left Menu (≡) kholein → <strong>YouTube & AI Keys</strong> par tap karein → apni free YouTube Data API v3 key (long lectures ke liye) aur Gemini API key (live AI doubts ke liye) paste karke <strong>Save</strong> karein. Keys sirf aapke phone mein safe rehti hain!';
+        }
+        if (lq.includes('mock') || lq.includes('test') || lq.includes('cheat') || lq.includes('exam')) {
+          return '<strong>Mock Test & Anti-Cheat:</strong> Neeche <strong>Tests</strong> tab kholein → duration (1–3 hr) aur chapter chunein → Start karein. Test ke dauran <strong>app ya tab chhodne par exam wahin auto-submit</strong> ho jata hai aur sirf ab tak ke marks judte hain!';
+        }
+        if (lq.includes('catch') || lq.includes('backlog') || lq.includes('flashcard') || lq.includes('concept')) {
+          return '<strong>CatchUp & Flashcards:</strong> Home par <strong>CatchUp</strong> se missed chapters ko daily targets mein todein, aur <strong>Concept Lab</strong> se formula flashcards swipe karke revise karein + seedha <strong>Source Video</strong> kholein!';
+        }
+        if (lq.includes('book') || lq.includes('ncert') || lq.includes('pdf') || lq.includes('formula')) {
+          return '<strong>Digital Books:</strong> Menu (≡) → <strong>Digital NCERT Books</strong> ya Home grid mein <strong>Digital Books</strong> par tap karein — wahin se Class 6–12 official NCERT PDFs aur Physics/Chem/Maths/Bio quick formula sheets mil jayengi!';
+        }
+        if (lq.includes('community') || lq.includes('post')) {
+          return '<strong>Student Community:</strong> Menu (≡) → <strong>Student Community</strong> mein aap study tips/doubts post kar sakte hain aur Helpful like karke +2 XP / +10 XP kama sakte hain!';
+        }
+        if (lq.includes('meter') || lq.includes('prep') || lq.includes('xp') || lq.includes('streak')) {
+          return '<strong>Preparation Meter & XP:</strong> Upar Gift icon se roz <strong>+50 XP</strong> claim karein. Flame/XP pill ya Menu → <strong>Preparation Meter</strong> se apni live % readiness dekhein!';
+        }
+        if (lq.includes('feature') || lq.includes('guide') || lq.includes('use') || lq.includes('kaise')) {
+          return '<strong>Saraswati App Guide:</strong><br/>• <strong>Lectures:</strong> Chapter-wise 10 long teachers options + Rotate mode + neeche Live AI Co-Pilot.<br/>• <strong>Tests:</strong> 1–3 hr timer + Board paper generator + Anti-Cheat auto-submit.<br/>• <strong>Menu (≡):</strong> Digital Books, CatchUp, Community, Prep Meter, API Keys, Share.<br/>• <strong>Yellow Star AI:</strong> Kahin se bhi live doubt ya app help!';
+        }
+        return null;
+      }
+
+      function appendFabMsg(role, htmlText) {
+        const log = document.getElementById('fabAiChatLog');
+        if (!log) return;
+        const div = document.createElement('div');
+        div.className = role === 'user'
+          ? 'ml-10 p-2.5 rounded-2xl bg-blue-600 text-white'
+          : 'mr-6 p-2.5 rounded-2xl bg-white/10 text-slate-100';
+        div.innerHTML = role === 'user' ? escapeHtml(htmlText) : htmlText;
+        log.appendChild(div);
+        log.scrollTop = log.scrollHeight;
+      }
+
+      async function handleFabAiQuestion(question) {
+        appendFabMsg('user', question);
+        const appAns = getAppHelpAnswer(question);
+        if (appAns) {
+          appendFabMsg('ai', appAns);
+          return;
+        }
+        const gKey = (typeof state !== 'undefined' && state.geminiKey) ? state.geminiKey : localStorage.getItem('saraswati_gemini_key') || '';
+        const vidCtx = document.getElementById('inAppYtStatus')?.textContent || 'Saraswati App';
+        if (gKey && gKey.startsWith('AIza')) {
+          try {
+            appendFabMsg('ai', 'Soch raha hoon...');
+            const log = document.getElementById('fabAiChatLog');
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(gKey)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contents: [{ parts: [{ text: `You are Saraswati AI Guru inside the Saraswati EdTech app (context: ${vidCtx}). Answer clearly in short Hinglish: ${question}` }] }] })
+            });
+            const data = await res.json();
+            const ans = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Is sawal ka jawab abhi nahi mila.';
+            if (log.lastChild) log.removeChild(log.lastChild);
+            appendFabMsg('ai', typeof formatSimpleMarkdown === 'function' ? formatSimpleMarkdown(ans) : escapeHtml(ans));
+            return;
+          } catch (e) {}
+        }
+        const fallback = (typeof getBuiltInAnswer === 'function')
+          ? (typeof formatSimpleMarkdown === 'function' ? formatSimpleMarkdown(getBuiltInAnswer(question)) : escapeHtml(getBuiltInAnswer(question)))
+          : 'Apna sawal thoda aur detail mein likhein, ya Menu → YouTube & AI Keys mein free Gemini key add karke unlimited live AI paayein!';
+        appendFabMsg('ai', fallback);
+      }
+
+      const fabBtn = document.getElementById('fabAiGuruBtn');
+      if (fabBtn) {
+        const clone = fabBtn.cloneNode(true);
+        fabBtn.parentNode.replaceChild(clone, fabBtn);
+        clone.addEventListener('click', () => {
+          openSimpleModal('floatingAiModal');
+        });
+      }
+
+      document.getElementById('fabAiForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('fabAiInput');
+        const q = (inp?.value || '').trim();
+        if (!q) return;
+        inp.value = '';
+        handleFabAiQuestion(q);
+      });
+      document.querySelectorAll('[data-fab-q]').forEach(btn => {
+        btn.addEventListener('click', () => handleFabAiQuestion(btn.dataset.fabQ));
+      });
+      document.getElementById('fabOpenFullDoubtBtn')?.addEventListener('click', () => {
+        closeSimpleModal('floatingAiModal');
+        switchView('doubt');
+      });
+
+      if (window.lucide) lucide.createIcons();
+
+    })();
   </script>
-
-  <!-- Floating AI Guru Bubble -->
-  <button type="button" id="fabAiGuruBtn" class="fab-ai-guru" title="Ask Veda AI Guru">
-    <svg viewBox="0 0 24 24" class="w-6 h-6 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" fill="rgba(251,191,36,0.28)"/>
-      <path d="M6 19.5c2-1 4-1.5 6-1.5s4 .5 6 1.5"/>
-    </svg>
-  </button>
-
-  <!-- Slide-out App Menu Drawer -->
-  <div id="appDrawer" class="fixed inset-0 z-50 hidden">
-    <div id="drawerBackdrop" class="drawer-backdrop absolute inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
-    <aside class="relative w-72 max-w-[82vw] h-full bg-white shadow-2xl flex flex-col animate-fade">
-      <div class="bg-[#0b1120] text-white p-5">
-        <div class="flex items-center justify-between mb-3">
-          <div class="text-sm font-black tracking-tight text-amber-300">Saraswati Pro</div>
-          <button type="button" id="closeDrawerBtn" class="p-1 rounded-lg hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-        <div class="text-base font-extrabold" id="drawerStudentName">Student</div>
-        <div class="text-xs text-slate-300 mt-0.5" id="drawerProfileMeta">Class 10 • CBSE</div>
-        <div class="flex items-center gap-2 mt-3 text-[11px] font-bold">
-          <span class="px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300">🔥 <span id="drawerStreak">1</span>d Streak</span>
-          <span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300">⬡ <span id="drawerXp">120</span> XP</span>
-        </div>
-      </div>
-      <nav class="flex-1 overflow-y-auto p-3 space-y-1 text-sm font-semibold text-slate-700">
-        <button type="button" data-drawer-action="profile" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100"><i data-lucide="user-pen" class="w-4 h-4 text-slate-500"></i>Edit Profile & School</button>
-        <button type="button" data-drawer-action="books" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100"><i data-lucide="book-open-text" class="w-4 h-4 text-indigo-600"></i>Digital NCERT Books</button>
-        <button type="button" data-drawer-action="catchup" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100"><i data-lucide="chevrons-right" class="w-4 h-4 text-emerald-600"></i>CatchUp Backlog Planner</button>
-        <button type="button" data-drawer-action="community" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100"><i data-lucide="users" class="w-4 h-4 text-purple-600"></i>Student Community</button>
-        <button type="button" data-drawer-action="meter" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100"><i data-lucide="gauge" class="w-4 h-4 text-cyan-600"></i>Preparation Meter</button>
-        <button type="button" data-drawer-action="keys" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100"><i data-lucide="key-round" class="w-4 h-4 text-amber-600"></i>YouTube & AI Keys</button>
-        <button type="button" data-drawer-action="share" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100"><i data-lucide="share-2" class="w-4 h-4 text-blue-600"></i>Share App Link</button>
-      </nav>
-      <div class="p-4 border-t border-slate-100 text-[11px] text-center text-slate-500">
-        © 2026 • Made by <strong class="text-slate-900">Ansh Kumar Sinha</strong>
-      </div>
-    </aside>
-  </div>
-
-  <!-- Gift / Daily Reward Modal -->
-  <div id="giftModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
-    <div class="w-full max-w-sm bg-white rounded-3xl p-6 shadow-2xl text-center animate-fade">
-      <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-3">
-        <i data-lucide="gift" class="w-8 h-8"></i>
-      </div>
-      <h3 class="text-lg font-extrabold text-slate-900">Daily Study Reward</h3>
-      <p class="text-xs text-slate-600 mt-1">Roz app kholne aur padhne par free XP points aur streak badge milta hai!</p>
-      <div class="my-4 p-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-extrabold text-slate-800">
-        Total XP: <span id="giftTotalXp" class="text-blue-600">120</span> • Streak: <span id="giftStreak" class="text-orange-600">1 day</span>
-      </div>
-      <button type="button" id="claimGiftBtn" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm font-extrabold shadow transition">
-        Claim +50 XP Today
-      </button>
-      <button type="button" data-close-modal="giftModal" class="mt-2.5 w-full py-2 text-xs font-bold text-slate-500">Close</button>
-    </div>
-  </div>
-
-  <!-- Notifications Modal -->
-  <div id="notifModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
-    <div class="w-full max-w-md bg-white rounded-3xl p-5 shadow-2xl animate-fade">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2"><i data-lucide="bell" class="w-4 h-4 text-rose-500"></i>Updates & Alerts</h3>
-        <button type="button" data-close-modal="notifModal" class="p-1.5 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
-      </div>
-      <div class="space-y-2.5 text-xs">
-        <div class="p-3 rounded-2xl bg-rose-50 border border-rose-100">
-          <div class="font-extrabold text-rose-700">LIVE TODAY • 05:45 PM</div>
-          <div class="text-slate-700 mt-0.5">Long Chapter-wise Physics Lecture with 10 top teachers options ready!</div>
-        </div>
-        <div class="p-3 rounded-2xl bg-blue-50 border border-blue-100">
-          <div class="font-extrabold text-blue-700">NEW IN v10</div>
-          <div class="text-slate-700 mt-0.5">Digital Books, CatchUp Backlog Planner, Community Wall, Prep Meter aur XP Rewards add ho chuke hain!</div>
-        </div>
-        <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
-          <div class="font-extrabold text-emerald-700">EXAM TIP</div>
-          <div class="text-slate-700 mt-0.5">Har chapter ke baad kam se kam 1 mock test dekar Galti Diary revise karein.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Digital Books Modal -->
-  <div id="booksModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
-    <div class="w-full max-w-md bg-white rounded-3xl p-5 shadow-2xl max-h-[85vh] overflow-y-auto animate-fade">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-base font-extrabold text-slate-900">Digital Books & Formula Sheets</h3>
-        <button type="button" data-close-modal="booksModal" class="p-1.5 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
-      </div>
-      <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-indigo-950 text-white mb-3 hover:bg-indigo-900 transition">
-        <div>
-          <div class="text-xs font-extrabold">Official NCERT Textbooks (PDF)</div>
-          <div class="text-[11px] text-amber-200 mt-0.5">Class 6th to 12th • Free Official Download</div>
-        </div>
-        <i data-lucide="external-link" class="w-4 h-4 text-amber-300"></i>
-      </a>
-      <div class="space-y-2.5 text-xs">
-        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-          <div class="font-extrabold text-slate-900">Physics Key Formulas</div>
-          <div class="text-slate-600 mt-1 font-mono text-[11px]">v = u + at | s = ut + ½at² | F = ma | W = F·d·cosθ | V = IR | P = VI | n₁sin i = n₂sin r</div>
-        </div>
-        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-          <div class="font-extrabold text-slate-900">Chemistry Essentials</div>
-          <div class="text-slate-600 mt-1 font-mono text-[11px]">n = m/M | PV = nRT | pH = -log[H⁺] | ΔG = ΔH - TΔS | E°cell = E°cathode - E°anode</div>
-        </div>
-        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-          <div class="font-extrabold text-slate-900">Maths Identities</div>
-          <div class="text-slate-600 mt-1 font-mono text-[11px]">sin²θ + cos²θ = 1 | (a+b)² = a² + 2ab + b² | d/dx(xⁿ) = nxⁿ⁻¹ | ∫xⁿdx = xⁿ⁺¹/(n+1) + C</div>
-        </div>
-        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-          <div class="font-extrabold text-slate-900">Biology Quick Recall</div>
-          <div class="text-slate-600 mt-1">Mitochondria = ATP House • DNA → mRNA (Transcription) → Protein (Translation) • Mendel Ratio 9:3:3:1</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Community Modal -->
-  <div id="communityModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
-    <div class="w-full max-w-md bg-white rounded-3xl p-5 shadow-2xl max-h-[85vh] flex flex-col animate-fade">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-base font-extrabold text-slate-900">Student Community Wall</h3>
-        <button type="button" data-close-modal="communityModal" class="p-1.5 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
-      </div>
-      <div class="flex gap-2 mb-3">
-        <input id="communityPostInput" type="text" maxlength="160" placeholder="Share a study tip or ask a doubt..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-purple-500" />
-        <button type="button" id="communityPostBtn" class="px-3.5 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold">Post</button>
-      </div>
-      <div id="communityPostsList" class="flex-1 overflow-y-auto space-y-2.5 pr-1"></div>
-    </div>
-  </div>
-
-  <!-- CatchUp Backlog Planner Modal -->
-  <div id="catchUpModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
-    <div class="w-full max-w-md bg-white rounded-3xl p-5 shadow-2xl max-h-[85vh] overflow-y-auto animate-fade">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-base font-extrabold text-slate-900">CatchUp • Backlog Destroyer</h3>
-        <button type="button" data-close-modal="catchUpModal" class="p-1.5 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
-      </div>
-      <div class="grid grid-cols-2 gap-2 mb-3">
-        <div>
-          <label class="block text-[10.5px] font-bold text-slate-600 mb-1">Pending Chapters</label>
-          <input id="catchUpChapters" type="number" min="1" max="30" value="6" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
-        </div>
-        <div>
-          <label class="block text-[10.5px] font-bold text-slate-600 mb-1">Target Days</label>
-          <input id="catchUpDays" type="number" min="1" max="30" value="6" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
-        </div>
-      </div>
-      <button type="button" id="generateCatchUpBtn" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow mb-3">
-        Generate Free CatchUp Plan
-      </button>
-      <div id="catchUpPlanList" class="space-y-2 text-xs"></div>
-    </div>
-  </div>
-
-  <!-- Preparation Meter Modal -->
-  <div id="prepMeterModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
-    <div class="w-full max-w-sm bg-white rounded-3xl p-6 shadow-2xl text-center animate-fade">
-      <div class="flex items-center justify-between mb-2">
-        <h3 class="text-base font-extrabold text-slate-900">Preparation Meter</h3>
-        <button type="button" data-close-modal="prepMeterModal" class="p-1.5 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
-      </div>
-      <div id="meterRing" class="meter-ring w-36 h-36 mx-auto my-4 flex items-center justify-center" style="--pct: 42%">
-        <div class="w-full h-full rounded-full bg-white flex flex-col items-center justify-center">
-          <div id="meterPercentText" class="text-3xl font-black text-slate-900">42%</div>
-          <div id="meterLevelText" class="text-[10px] font-extrabold text-blue-600 uppercase tracking-wider">Rising Scholar</div>
-        </div>
-      </div>
-      <div class="grid grid-cols-2 gap-2 text-left text-xs mt-3">
-        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="text-slate-500">Lectures Done</div>
-          <div id="meterLectures" class="font-extrabold text-slate-900 text-sm">0</div>
-        </div>
-        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="text-slate-500">Tests Taken</div>
-          <div id="meterTests" class="font-extrabold text-slate-900 text-sm">0</div>
-        </div>
-        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="text-slate-500">Streak Days</div>
-          <div id="meterStreak" class="font-extrabold text-orange-600 text-sm">1 day</div>
-        </div>
-        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="text-slate-500">Total XP</div>
-          <div id="meterXp" class="font-extrabold text-blue-600 text-sm">120 XP</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- Concept Lab / Interactive Revision Flashcards Modal (v11) -->
-  <div id="flashcardsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3">
-    <div class="w-full max-w-md bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh] animate-fade">
-      <div class="px-4 pt-3 pb-2 border-b border-slate-100">
-        <div class="flex items-center justify-between gap-2">
-          <button type="button" data-close-modal="flashcardsModal" class="p-1.5 rounded-lg hover:bg-slate-100"><i data-lucide="chevron-left" class="w-5 h-5 text-slate-700"></i></button>
-          <div class="text-center min-w-0">
-            <div id="fcHeaderTitle" class="text-xs font-extrabold text-slate-900 truncate">Concept Flashcards</div>
-            <div id="fcCounter" class="text-[10.5px] font-bold text-slate-500">1 / 6</div>
-          </div>
-          <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">+10 XP</span>
-        </div>
-        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-2">
-          <div id="fcProgressBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 16%"></div>
-        </div>
-      </div>
-
-      <div id="fcBody" class="p-5 flex-1 overflow-y-auto space-y-3"></div>
-
-      <div class="p-3.5 border-t border-slate-100 flex items-center justify-between gap-2 bg-slate-50">
-        <button type="button" id="fcPrevBtn" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">← Prev</button>
-        <button type="button" id="fcSourceVidBtn" class="px-3 py-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-800 hover:bg-indigo-100">▶ Source Video</button>
-        <button type="button" id="fcNextBtn" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">Next →</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Anti-Cheat Auto-Submit Modal (v11) -->
-  <div id="antiCheatEndedModal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
-    <div class="w-full max-w-sm bg-white rounded-3xl p-6 shadow-2xl text-center border-2 border-rose-500 animate-fade">
-      <div class="w-16 h-16 mx-auto rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-3">
-        <i data-lucide="shield-x" class="w-8 h-8"></i>
-      </div>
-      <h3 class="text-lg font-black text-rose-700">Exam Auto-Submitted!</h3>
-      <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-        Test ke dauran aapne <strong>app / tab chhoda</strong> tha. Anti-cheat rule ke tahat exam wahin rok diya gaya hai aur <strong>sirf ab tak ke solved questions ke marks</strong> jode gaye hain.
-      </p>
-      <div id="antiCheatScoreText" class="my-4 p-3 rounded-2xl bg-rose-50 border border-rose-200 text-sm font-extrabold text-rose-900">Score Locked</div>
-      <button type="button" data-close-modal="antiCheatEndedModal" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">View Result & Galti Diary</button>
-    </div>
-  </div>
-
 </body>
 </html>
