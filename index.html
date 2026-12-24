@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#312e81" />
-  <meta name="description" content="Saraswati: Goddess of Education - Free AI-assisted learning app for Class 6-10 CBSE, UP Board & ICSE students." />
+  <meta name="description" content="Saraswati: Goddess of Education - Free AI-assisted learning app for Class 6-12 (PCM/PCB) CBSE, UP Board & ICSE students. Made by Ansh Kumar Sinha." />
   <title>Saraswati: Goddess of Education</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -58,23 +58,40 @@
           <p class="text-xs font-medium text-amber-700">Goddess of Education • Free Setup</p>
         </div>
       </div>
-      <p class="text-sm text-stone-600 mb-5">Apni class aur board chunein taaki app aapko sabse best free YouTube lectures aur mock tests dikha sake.</p>
+      <p class="text-sm text-stone-600 mb-5">Apna naam, school, class (6–12) aur board chunein taaki app aapko best free lectures aur mock tests dikha sake.</p>
 
       <form id="profileForm" class="space-y-4">
-        <div>
-          <label for="studentName" class="block text-xs font-semibold text-stone-700 mb-1.5">Aapka Naam</label>
-          <input id="studentName" type="text" required maxlength="40" placeholder="Jaise: Aarav Sharma"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="studentName" class="block text-xs font-semibold text-stone-700 mb-1.5">Aapka Naam</label>
+            <input id="studentName" type="text" required maxlength="40" placeholder="Jaise: Aarav Sharma"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="studentSchool" class="block text-xs font-semibold text-stone-700 mb-1.5">School Ka Naam</label>
+            <input id="studentSchool" type="text" maxlength="80" placeholder="Jaise: Government Inter College"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
         </div>
 
         <div>
           <label class="block text-xs font-semibold text-stone-700 mb-1.5">Class Chunein</label>
-          <div class="grid grid-cols-5 gap-2" id="classOptions">
-            <button type="button" data-class="6" class="class-opt py-2 rounded-xl border text-sm font-semibold transition">6th</button>
-            <button type="button" data-class="7" class="class-opt py-2 rounded-xl border text-sm font-semibold transition">7th</button>
-            <button type="button" data-class="8" class="class-opt py-2 rounded-xl border text-sm font-semibold transition">8th</button>
-            <button type="button" data-class="9" class="class-opt py-2 rounded-xl border text-sm font-semibold transition">9th</button>
-            <button type="button" data-class="10" class="class-opt py-2 rounded-xl border text-sm font-semibold transition">10th</button>
+          <div class="grid grid-cols-4 sm:grid-cols-7 gap-2" id="classOptions">
+            <button type="button" data-class="6" class="class-opt py-2 rounded-xl border text-xs sm:text-sm font-semibold transition">6th</button>
+            <button type="button" data-class="7" class="class-opt py-2 rounded-xl border text-xs sm:text-sm font-semibold transition">7th</button>
+            <button type="button" data-class="8" class="class-opt py-2 rounded-xl border text-xs sm:text-sm font-semibold transition">8th</button>
+            <button type="button" data-class="9" class="class-opt py-2 rounded-xl border text-xs sm:text-sm font-semibold transition">9th</button>
+            <button type="button" data-class="10" class="class-opt py-2 rounded-xl border text-xs sm:text-sm font-semibold transition">10th</button>
+            <button type="button" data-class="11" class="class-opt py-2 rounded-xl border text-xs sm:text-sm font-semibold transition">11th</button>
+            <button type="button" data-class="12" class="class-opt py-2 rounded-xl border text-xs sm:text-sm font-semibold transition">12th</button>
+          </div>
+        </div>
+
+        <div id="streamSection" class="hidden">
+          <label class="block text-xs font-semibold text-stone-700 mb-1.5">Stream Chunein (Class 11–12)</label>
+          <div class="grid grid-cols-2 gap-2" id="streamOptions">
+            <button type="button" data-stream="PCM" class="stream-opt py-2.5 rounded-xl border text-xs font-bold transition">PCM (Physics, Chem, Maths)</button>
+            <button type="button" data-stream="PCB" class="stream-opt py-2.5 rounded-xl border text-xs font-bold transition">PCB (Physics, Chem, Bio)</button>
           </div>
         </div>
 
@@ -91,6 +108,7 @@
           <button type="button" id="cancelProfileBtn" class="hidden flex-1 py-2.5 rounded-xl border border-stone-300 text-sm font-semibold text-stone-700 hover:bg-stone-50">Cancel</button>
           <button type="submit" class="flex-1 py-2.5 rounded-xl bg-indigo-900 text-white text-sm font-bold hover:bg-indigo-800 transition shadow-md">Shuru Karein</button>
         </div>
+        <p class="text-[11px] text-center text-stone-500 pt-1">Made by <strong class="text-indigo-900">Ansh Kumar Sinha</strong></p>
       </form>
     </div>
   </div>
@@ -151,6 +169,7 @@
               <h1 class="text-xl sm:text-2xl font-extrabold leading-snug">
                 Namaste, <span id="heroStudentName">Student</span>!
               </h1>
+              <p id="heroSchoolText" class="text-[11px] font-medium text-amber-200 mt-0.5 hidden"></p>
               <p class="text-xs sm:text-sm text-indigo-100 mt-1 max-w-lg">
                 Aaj ke top-rated free lectures, weekly mock tests aur instant AI doubt support ek hi jagah.
               </p>
@@ -228,7 +247,7 @@
       <!-- Recommended For You -->
       <div class="space-y-2.5">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-extrabold text-indigo-950">Recommended Top Lectures</h2>
+          <h2 class="text-sm font-extrabold text-indigo-950">Next Chapter-wise Lectures</h2>
           <button type="button" data-nav="lectures" class="text-xs font-bold text-indigo-700 hover:underline">See all</button>
         </div>
         <div id="homeRecommendedList" class="space-y-2.5"></div>
@@ -238,15 +257,15 @@
     <!-- VIEW: LECTURES -->
     <section id="view-lectures" class="hidden space-y-4 animate-fade">
       <div>
-        <h2 class="text-lg font-extrabold text-indigo-950">Top Free YouTube Lectures</h2>
-        <p id="lecturesSubtitle" class="text-xs text-stone-500 mt-0.5">High-coverage one-shots & top teachers filtered for your class and board.</p>
+        <h2 class="text-lg font-extrabold text-indigo-950">Chapter-wise Free Lectures</h2>
+        <p id="lecturesSubtitle" class="text-xs text-stone-500 mt-0.5">NCERT order mein Chapter 1 se start karein—neeche optional Maha Marathon bhi milega.</p>
       </div>
 
       <!-- Smart YouTube Search -->
       <form id="ytSearchForm" class="flex gap-2">
         <div class="relative flex-1">
           <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-          <input id="ytSearchInput" type="text" placeholder="Search chapter (e.g. Trigonometry, Force, Grammar)..."
+          <input id="ytSearchInput" type="text" placeholder="Search any chapter (e.g. Trigonometry, Laws of Motion)..."
             class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
         <button type="submit" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shrink-0 flex items-center gap-1.5 shadow">
@@ -257,8 +276,30 @@
       <!-- Subject Filter Pills -->
       <div id="subjectFilterBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 
-      <!-- Lecture Cards -->
-      <div id="lecturesList" class="space-y-3"></div>
+      <!-- Chapter Progress Banner -->
+      <div id="chapterProgressCard" class="card-soft rounded-2xl p-3.5">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span id="chapterProgressTitle" class="font-extrabold text-indigo-950">Chapter Progress</span>
+          <span id="chapterProgressCount" class="font-bold text-indigo-700">0 / 0 Done</span>
+        </div>
+        <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+          <div id="chapterProgressFill" class="h-full bg-emerald-500 transition-all duration-300" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Chapter-wise List (Primary) -->
+      <div id="chapterWiseList" class="space-y-2.5"></div>
+
+      <!-- Maha Marathon / Full Syllabus Section (Secondary) -->
+      <div class="pt-3 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-indigo-950 flex items-center gap-1.5">
+            <i data-lucide="flame" class="w-4 h-4 text-amber-600"></i> Full Syllabus Maha Marathon & One-Shots
+          </h3>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Revision</span>
+        </div>
+        <div id="lecturesList" class="space-y-2.5"></div>
+      </div>
     </section>
 
     <!-- VIEW: MOCK TESTS -->
@@ -290,7 +331,10 @@
               <select id="testSubjectSelect" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-semibold">
                 <option value="Mixed">All Subjects (Mixed)</option>
                 <option value="Maths">Mathematics</option>
-                <option value="Science">Science</option>
+                <option value="Physics">Physics (11–12)</option>
+                <option value="Chemistry">Chemistry (11–12)</option>
+                <option value="Biology">Biology (11–12)</option>
+                <option value="Science">Science (6–10)</option>
                 <option value="SST">Social Science</option>
                 <option value="English">English Grammar</option>
               </select>
@@ -457,6 +501,13 @@
       </div>
     </section>
 
+
+    <!-- Creator Credit Footer -->
+    <footer class="mt-6 mb-2 text-center py-3 px-4 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+      <div class="text-xs font-bold text-indigo-950">Saraswati: Goddess of Education</div>
+      <div class="text-[11px] text-stone-600 mt-0.5">© 2026 • Made by <strong class="text-indigo-900">Ansh Kumar Sinha</strong></div>
+      <div class="text-[10px] text-stone-500 mt-0.5">Free Learning Initiative for Class 6–12 (CBSE, UP Board & ICSE)</div>
+    </footer>
   </main>
 
   <!-- Bottom Navigation Bar (Android App Feel) -->
@@ -490,7 +541,7 @@
     const STORAGE_KEY = 'saraswati_edu_v1';
     function loadState() {
       const defaults = {
-        profile: { name: '', cls: '10', board: 'CBSE', setupDone: false },
+        profile: { name: '', school: '', cls: '10', board: 'CBSE', stream: 'PCM', setupDone: false },
         watchedIds: [],
         testHistory: [],
         dailyScore: 0,
@@ -499,6 +550,9 @@
         aiApiKey: '',
         subjectStats: {
           Maths: { right: 0, total: 0 },
+          Physics: { right: 0, total: 0 },
+          Chemistry: { right: 0, total: 0 },
+          Biology: { right: 0, total: 0 },
           Science: { right: 0, total: 0 },
           SST: { right: 0, total: 0 },
           English: { right: 0, total: 0 }
@@ -506,7 +560,7 @@
         chatMessages: [
           {
             role: 'ai',
-            text: 'Namaste! Main Saraswati AI hoon. Class 6–10 ke Maths, Science, Social Science, English ya Board exam ka koi bhi doubt poochhein!'
+            text: 'Namaste! Main Saraswati AI hoon. Class 6–12 (PCM/PCB) ke Physics, Chemistry, Maths, Biology, Science, SST, English ya Board exam ka koi bhi doubt poochhein!'
           }
         ]
       };
@@ -541,6 +595,7 @@
     let selectedSubjectFilter = 'All';
     let tempClass = state.profile.cls;
     let tempBoard = state.profile.board;
+    let tempStream = state.profile.stream || "PCM";
     let subjectChartInstance = null;
 
     // Update streak
@@ -556,6 +611,176 @@
       }
     })();
 
+
+    // ---------- COMPLETE CHAPTER-WISE DATABASE (NCERT 2026-27 ALIGNED) ----------
+    const CHAPTER_DB = {
+      '6': {
+        'Maths': [
+          'Patterns in Mathematics', 'Lines and Angles', 'Number Play', 'Data Handling and Presentation',
+          'Prime Time', 'Perimeter and Area', 'Fractions', 'Playing with Constructions',
+          'Symmetry', 'The Other Side of Zero'
+        ],
+        'Science': [
+          'The Wonderful World of Science', 'Diversity in the Living World', 'Mindful Eating: A Path to a Healthy Body',
+          'Exploring Magnets', 'Measurement of Length and Motion', 'Materials Around Us',
+          'Temperature and its Measurement', 'A Journey through States of Water', 'Methods of Separation',
+          'Living Creatures: Exploring their Characteristics', 'Nature’s Treasures', 'Beyond Earth'
+        ],
+        'SST': [
+          'Locating Places on the Earth', 'Oceans and Continents', 'Landforms and Life',
+          'Timeline and Sources of History', 'India, That Is Bharat', 'The Beginnings of Indian Civilisation',
+          'India’s Cultural Roots', 'Unity in Diversity', 'Family and Community', 'Grassroots Democracy'
+        ],
+        'English': ['Prose: Fables & Folk Tales', 'Poetry & Rhymes', 'Nouns, Pronouns & Articles', 'Tenses & Verbs', 'Sentence Formation & Writing'],
+        'Hindi': ['Maatrubhumi (Kavita)', 'Gol (Sansmaran)', 'Pehli Boond', 'Har ki Jeet', 'Vyakaran: Sangya, Sarvanam & Visheshan']
+      },
+      '7': {
+        'Maths': [
+          'Integers', 'Fractions and Decimals', 'Data Handling', 'Simple Equations',
+          'Lines and Angles', 'The Triangle and Its Properties', 'Comparing Quantities',
+          'Rational Numbers', 'Perimeter and Area', 'Algebraic Expressions',
+          'Exponents and Powers', 'Symmetry', 'Visualising Solid Shapes'
+        ],
+        'Science': [
+          'Nutrition in Plants', 'Nutrition in Animals', 'Heat', 'Acids, Bases and Salts',
+          'Physical and Chemical Changes', 'Respiration in Organisms', 'Transportation in Animals and Plants',
+          'Reproduction in Plants', 'Motion and Time', 'Electric Current and Its Effects',
+          'Light', 'Forests: Our Lifeline', 'Wastewater Story'
+        ],
+        'SST': [
+          'Tracing Changes through a Thousand Years', 'Kings and Kingdoms', 'Delhi: 12th to 15th Century',
+          'The Mughals (16th to 17th Century)', 'Environment', 'Inside Our Earth', 'Our Changing Earth', 'Air & Water'
+        ],
+        'English': ['Prose & Comprehension', 'Poetry Appreciation', 'Active & Passive Voice', 'Direct & Indirect Speech', 'Letter & Paragraph Writing'],
+        'Hindi': ['Hum Panchhi Unmukt Gagan Ke', 'Himalaya Ki Betiyan', 'Kathputli', 'Mithaiwala', 'Vyakaran: Sandhi, Samas & Kaal']
+      },
+      '8': {
+        'Maths': [
+          'A Square and A Cube', 'Power Play', 'A Story of Numbers', 'Quadrilaterals',
+          'Number Play', 'We Distribute, Yet Things Multiply', 'Proportional Reasoning-1',
+          'Fractions in Disguise', 'The Baudhayana-Pythagoras Theorem', 'Proportional Reasoning-2',
+          'Exploring Some Geometric Themes', 'Tales by Dots and Lines', 'Algebra Play', 'Area'
+        ],
+        'Science': [
+          'Exploring the Investigative World of Science', 'The Invisible Living World: Beyond Our Naked Eye',
+          'Health: The Ultimate Treasure', 'Electricity: Magnetic and Heating Effects', 'Exploring Forces',
+          'Pressure, Winds, Storms, and Cyclones', 'Particulate Nature of Matter',
+          'Nature of Matter: Elements, Compounds, and Mixtures', 'The Amazing World of Solutes, Solvents, and Solutions',
+          'Light: Mirrors and Lenses', 'Keeping Time with the Skies', 'How Nature Works in Harmony',
+          'Our Home: Earth, a Unique Life-Sustaining Planet'
+        ],
+        'SST': [
+          'Natural Resources and Their Use', 'Reshaping India’s Political Map', 'The Rise of the Marathas',
+          'The Colonial Era in India', 'Universal Franchise and India’s Electoral System',
+          'The Parliamentary System: Legislature and Executive', 'Factors of Production'
+        ],
+        'English': [
+          'The Wit That Won Hearts', 'A Concrete Example', 'Wisdom Paves The Way',
+          'A Tale of Valour: Major Somnath Sharma', 'The Case of the Fifth Word', 'Grammar: Tenses, Modals & Voice'
+        ],
+        'Hindi': ['Svadesh', 'Do Gauraiya', 'Ek Aashirvad', 'Haridwar', 'Kabeer Ke Dohe', 'Ek Tokari Bhar Mitti', 'Vyakaran & Nibandh']
+      },
+      '9': {
+        'Maths': [
+          'Number Systems', 'Polynomials', 'Coordinate Geometry', 'Linear Equations in Two Variables',
+          'Introduction to Euclid’s Geometry', 'Lines and Angles', 'Triangles', 'Quadrilaterals',
+          'Circles', 'Heron’s Formula', 'Surface Areas and Volumes', 'Statistics'
+        ],
+        'Science': [
+          'Matter in Our Surroundings', 'Is Matter Around Us Pure?', 'Atoms and Molecules',
+          'Structure of the Atom', 'The Fundamental Unit of Life', 'Tissues', 'Motion',
+          'Force and Laws of Motion', 'Gravitation', 'Work and Energy', 'Sound', 'Improvement in Food Resources'
+        ],
+        'SST': [
+          'The French Revolution', 'Socialism in Europe and the Russian Revolution', 'Nazism and the Rise of Hitler',
+          'India – Size and Location', 'Physical Features of India', 'Drainage', 'Climate',
+          'What is Democracy? Why Democracy?', 'Constitutional Design', 'Electoral Politics', 'People as Resource'
+        ],
+        'English': ['Beehive Prose Chapters', 'Beehive Poems', 'Moments Supplementary Reader', 'Tenses, Modals & Reported Speech', 'Descriptive Paragraph & Story Writing'],
+        'Hindi': ['Do Bailon Ki Katha', 'Lhasa Ki Or', 'Upbhoktavad Ki Sanskriti', 'Saawle Sapno Ki Yaad', 'Sakhiyan evam Sabad', 'Vyakaran: Alankar, Upsarg & Pratyay']
+      },
+      '10': {
+        'Maths': [
+          'Real Numbers', 'Polynomials', 'Pair of Linear Equations in Two Variables', 'Quadratic Equations',
+          'Arithmetic Progressions', 'Triangles', 'Coordinate Geometry', 'Introduction to Trigonometry',
+          'Some Applications of Trigonometry', 'Circles', 'Areas Related to Circles',
+          'Surface Areas and Volumes', 'Statistics', 'Probability'
+        ],
+        'Science': [
+          'Chemical Reactions and Equations', 'Acids, Bases and Salts', 'Metals and Non-metals',
+          'Carbon and its Compounds', 'Life Processes', 'Control and Coordination',
+          'How do Organisms Reproduce?', 'Heredity', 'Light: Reflection and Refraction',
+          'The Human Eye and the Colourful World', 'Electricity', 'Magnetic Effects of Electric Current', 'Our Environment'
+        ],
+        'SST': [
+          'The Rise of Nationalism in Europe', 'Nationalism in India', 'The Making of a Global World',
+          'Print Culture and the Modern World', 'Resources and Development', 'Forest and Wildlife Resources',
+          'Water Resources', 'Agriculture', 'Minerals and Energy Resources', 'Manufacturing Industries',
+          'Power Sharing', 'Federalism', 'Gender, Religion and Caste', 'Political Parties',
+          'Outcomes of Democracy', 'Development', 'Sectors of the Indian Economy', 'Money and Credit', 'Globalisation and the Indian Economy'
+        ],
+        'English': ['A Letter to God', 'Nelson Mandela: Long Walk to Freedom', 'Two Stories about Flying', 'From the Diary of Anne Frank', 'Glimpses of India', 'Grammar: Tenses, Modals, Determiners & Reported Speech', 'Formal Letter & Analytical Paragraph'],
+        'Hindi': ['Surdas Ke Pad', 'Ram-Lakshman-Parshuram Samvad', 'Utsah / At Nahi Rahi', 'Netaji Ka Chashma', 'Balgobin Bhagat', 'Vyakaran: Rachna Ke Aadhar Par Vakya, Vachya & Alankar']
+      },
+      '11': {
+        'Physics': [
+          'Units and Measurement', 'Motion in a Straight Line', 'Motion in a Plane', 'Laws of Motion',
+          'Work, Energy and Power', 'System of Particles and Rotational Motion', 'Gravitation',
+          'Mechanical Properties of Solids', 'Mechanical Properties of Fluids', 'Thermal Properties of Matter',
+          'Thermodynamics', 'Kinetic Theory', 'Oscillations', 'Waves'
+        ],
+        'Chemistry': [
+          'Some Basic Concepts of Chemistry', 'Structure of Atom', 'Classification of Elements and Periodicity in Properties',
+          'Chemical Bonding and Molecular Structure', 'Thermodynamics', 'Equilibrium',
+          'Redox Reactions', 'Organic Chemistry: Some Basic Principles and Techniques', 'Hydrocarbons'
+        ],
+        'Maths': [
+          'Sets', 'Relations and Functions', 'Trigonometric Functions', 'Complex Numbers and Quadratic Equations',
+          'Linear Inequalities', 'Permutations and Combinations', 'Binomial Theorem', 'Sequences and Series',
+          'Straight Lines', 'Conic Sections', 'Introduction to Three Dimensional Geometry',
+          'Limits and Derivatives', 'Statistics', 'Probability'
+        ],
+        'Biology': [
+          'The Living World', 'Biological Classification', 'Plant Kingdom', 'Animal Kingdom',
+          'Morphology of Flowering Plants', 'Anatomy of Flowering Plants', 'Structural Organisation in Animals',
+          'Cell: The Unit of Life', 'Biomolecules', 'Cell Cycle and Cell Division',
+          'Photosynthesis in Higher Plants', 'Respiration in Plants', 'Plant Growth and Development',
+          'Breathing and Exchange of Gases', 'Body Fluids and Circulation', 'Excretory Products and their Elimination',
+          'Locomotion and Movement', 'Neural Control and Coordination', 'Chemical Coordination and Integration'
+        ],
+        'English': ['The Portrait of a Lady', 'We’re Not Afraid to Die', 'Discovering Tut', 'A Photograph (Poem)', 'Notice, Poster, Speech & Debate Writing'],
+        'Hindi': ['Namak Ka Daroga', 'Miyan Nasiruddin', 'Apu Ke Saath Dhai Saal', 'Kabir Ke Pad', 'Vyakaran & Aalekh Lekhan']
+      },
+      '12': {
+        'Physics': [
+          'Electric Charges and Fields', 'Electrostatic Potential and Capacitance', 'Current Electricity',
+          'Moving Charges and Magnetism', 'Magnetism and Matter', 'Electromagnetic Induction',
+          'Alternating Current', 'Electromagnetic Waves', 'Ray Optics and Optical Instruments',
+          'Wave Optics', 'Dual Nature of Radiation and Matter', 'Atoms', 'Nuclei',
+          'Semiconductor Electronics: Materials, Devices and Simple Circuits'
+        ],
+        'Chemistry': [
+          'Solutions', 'Electrochemistry', 'Chemical Kinetics', 'The d- and f-Block Elements',
+          'Coordination Compounds', 'Haloalkanes and Haloarenes', 'Alcohols, Phenols and Ethers',
+          'Aldehydes, Ketones and Carboxylic Acids', 'Amines', 'Biomolecules'
+        ],
+        'Maths': [
+          'Relations and Functions', 'Inverse Trigonometric Functions', 'Matrices', 'Determinants',
+          'Continuity and Differentiability', 'Application of Derivatives', 'Integrals',
+          'Application of Integrals', 'Differential Equations', 'Vector Algebra',
+          'Three Dimensional Geometry', 'Linear Programming', 'Probability'
+        ],
+        'Biology': [
+          'Sexual Reproduction in Flowering Plants', 'Human Reproduction', 'Reproductive Health',
+          'Principles of Inheritance and Variation', 'Molecular Basis of Inheritance', 'Evolution',
+          'Human Health and Disease', 'Microbes in Human Welfare', 'Biotechnology: Principles and Processes',
+          'Biotechnology and its Applications', 'Organisms and Populations', 'Ecosystem', 'Biodiversity and Conservation'
+        ],
+        'English': ['The Last Lesson', 'Lost Spring', 'Deep Water', 'The Rattrap', 'Indigo', 'My Mother at Sixty-Six (Poem)', 'Notice, Invitation, Letter & Article Writing'],
+        'Hindi': ['Bhaktin', 'Bazaar Darshan', 'Kale Megha Paani De', 'Atmaparichay / Ek Geet', 'Patang', 'Vyakaran, Nibandh & Patra Lekhan']
+      }
+    };
+
     // ---------- CURATED TOP YOUTUBE LECTURES ----------
     const LECTURE_CATALOG = [
       { id: 'lec_m1', subject: 'Maths', title: 'Complete Full Syllabus One-Shot', teacher: 'Physics Wallah Foundation / Dear Sir', tag: 'Most Watched', coverage: 'Full Concepts + PYQs', query: (c, b) => `Class ${c} ${b} Maths full syllabus one shot revision` },
@@ -566,7 +791,12 @@
       { id: 'lec_e1', subject: 'English', title: 'Grammar Rules, Tenses & Writing Skills', teacher: 'Dear Sir / English Connection', tag: 'Easy Hinglish', coverage: 'Tenses + Active/Passive', query: (c, b) => `Class ${c} ${b} English grammar one shot` },
       { id: 'lec_h1', subject: 'Hindi', title: 'Vyakaran, Nibandh & Important Chapters', teacher: 'Magnet Brains / UP Board Classes', tag: 'Free Complete', coverage: 'Vyakaran + Literature', query: (c, b) => `Class ${c} ${b} Hindi vyakaran full chapter one shot` },
       { id: 'lec_pb1', subject: 'Maths', title: 'Pre-Board & Model Paper Full Solution', teacher: 'Top Board Teachers (Live/Recorded)', tag: 'Exam Special', coverage: 'Latest Model Paper', query: (c, b) => `Class ${c} ${b} Maths model paper pre board solution` },
-      { id: 'lec_pb2', subject: 'Science', title: 'Board / Pre-Board Expected Questions', teacher: 'Top Board Teachers (One-Shot)', tag: 'Exam Special', coverage: 'Repeated Questions', query: (c, b) => `Class ${c} ${b} Science pre board important questions` }
+      { id: 'lec_pb2', subject: 'Science', title: 'Board / Pre-Board Expected Questions', teacher: 'Top Board Teachers (One-Shot)', tag: 'Exam Special', coverage: 'Repeated Questions', query: (c, b) => `Class ${c} ${b} Science pre board important questions` },
+      { id: 'lec_p11_12', subject: 'Physics', levels: ['11', '12'], title: 'Physics Full Chapter One-Shot & Derivations', teacher: 'Physics Wallah (Alakh Pandey) / LearnoHub', tag: 'PCM & PCB', coverage: 'Derivations + Numericals', query: (c, b) => `Class ${c} ${b} Physics full chapter one shot numericals` },
+      { id: 'lec_p_jee', subject: 'Physics', levels: ['11', '12'], title: 'Physics Board + JEE/NEET PYQs Marathon', teacher: 'PW / Unacademy / Vedantu', tag: 'Top Rated', coverage: 'Concept + PYQs', query: (c, b) => `Class ${c} ${b} Physics important questions PYQ` },
+      { id: 'lec_c11_12', subject: 'Chemistry', levels: ['11', '12'], title: 'Organic, Inorganic & Physical Chemistry One-Shot', teacher: 'Physics Wallah / Bharat Panchal', tag: 'PCM & PCB', coverage: 'Reactions + Numericals', query: (c, b) => `Class ${c} ${b} Chemistry one shot revision` },
+      { id: 'lec_m11_12', subject: 'Maths', levels: ['11', '12'], stream: 'PCM', title: 'Calculus, Algebra & Vectors Complete Series', teacher: 'PW / Neha Agrawal / CBSE Class Videos', tag: 'PCM Core', coverage: 'Full NCERT + JEE Base', query: (c, b) => `Class ${c} ${b} Maths full syllabus one shot` },
+      { id: 'lec_b11_12', subject: 'Biology', levels: ['11', '12'], stream: 'PCB', title: 'NCERT Line-by-Line Biology & Diagrams', teacher: 'PW / Garima Goel / LearnoHub', tag: 'PCB / NEET', coverage: 'Diagrams + NCERT Lines', query: (c, b) => `Class ${c} ${b} Biology full chapter one shot NCERT` }
     ];
 
     // ---------- BUILT-IN QUESTION BANK (CLASS 6-10) ----------
@@ -592,7 +822,23 @@
       { cls: '6-10', subject: 'English', q: 'Choose the correct passive voice of: "She writes a letter."', opts: ['A letter was written by her.', 'A letter is written by her.', 'A letter is writing by her.', 'A letter has written by her.'], ans: 1, exp: 'Simple present passive structure: Object + is/am/are + V3 + by + Subject.' },
       { cls: '6-10', subject: 'English', q: 'Which word is a synonym of "Diligent"?', opts: ['Lazy', 'Hardworking', 'Careless', 'Silent'], ans: 1, exp: 'Diligent ka matlab mehnati (hardworking) hota hai.' },
       { cls: '6-10', subject: 'English', q: 'Fill in the blank: "He has been studying _____ morning."', opts: ['for', 'from', 'since', 'by'], ans: 2, exp: 'Starting point of time (morning) ke saath "since" use hota hai.' },
-      { cls: '6-10', subject: 'English', q: 'Identify the adjective in: "The brave soldier saved the village."', opts: ['soldier', 'saved', 'brave', 'village'], ans: 2, exp: '"brave" noun "soldier" ki quality bata raha hai, isliye yeh adjective hai.' }
+      { cls: '6-10', subject: 'English', q: 'Identify the adjective in: "The brave soldier saved the village."', opts: ['soldier', 'saved', 'brave', 'village'], ans: 2, exp: '"brave" noun "soldier" ki quality bata raha hai, isliye yeh adjective hai.' },
+      { cls: '11-12', subject: 'Physics', q: 'What is the SI unit of magnetic flux?', opts: ['Tesla', 'Weber', 'Henry', 'Farad'], ans: 1, exp: 'Magnetic flux ki SI unit Weber (Wb) hoti hai; Tesla magnetic field ki unit hai.' },
+      { cls: '11-12', subject: 'Physics', q: 'According to Newton’s second law, force F equals:', opts: ['mv', 'ma', 'm/a', 'v/t'], ans: 1, exp: 'Constant mass ke liye F = ma (rate of change of momentum).' },
+      { cls: '11-12', subject: 'Physics', q: 'What is the escape velocity from Earth’s surface (approx.)?', opts: ['7.9 km/s', '9.8 km/s', '11.2 km/s', '15.0 km/s'], ans: 2, exp: 'Earth surface se escape velocity vₑ = √(2gR) ≈ 11.2 km/s hoti hai.' },
+      { cls: '11-12', subject: 'Physics', q: 'Which electromagnetic wave has the highest frequency?', opts: ['Radio waves', 'Infrared', 'X-rays', 'Gamma rays'], ans: 3, exp: 'Gamma rays ki wavelength sabse kam aur frequency sabse zyada hoti hai.' },
+      { cls: '11-12', subject: 'Chemistry', q: 'What is the hybridization of carbon in methane (CH₄)?', opts: ['sp', 'sp²', 'sp³', 'dsp²'], ans: 2, exp: 'CH₄ mein 4 sigma bonds aur 0 lone pair hote hain, isliye hybridization sp³ (tetrahedral) hai.' },
+      { cls: '11-12', subject: 'Chemistry', q: 'Which gas is evolved when Zinc reacts with dilute H₂SO₄?', opts: ['Oxygen', 'Hydrogen', 'Nitrogen', 'CO₂'], ans: 1, exp: 'Zn + H₂SO₄ → ZnSO₄ + H₂↑ (Hydrogen gas release hoti hai).' },
+      { cls: '11-12', subject: 'Chemistry', q: 'What is the value of Avogadro’s number?', opts: ['6.022 × 10²³', '3.0 × 10⁸', '1.6 × 10⁻¹⁹', '9.1 × 10⁻³¹'], ans: 0, exp: '1 mole substance mein 6.022 × 10²³ particles hote hain.' },
+      { cls: '11-12', subject: 'Chemistry', q: 'Which functional group is present in alcohols?', opts: ['-CHO', '-COOH', '-OH', '-CO-'], ans: 2, exp: 'Alcohols ka functional group hydroxyl (-OH) hota hai.' },
+      { cls: '11-12', subject: 'Maths', q: 'What is the derivative of sin(x) with respect to x?', opts: ['-cos(x)', 'cos(x)', 'tan(x)', '-sin(x)'], ans: 1, exp: 'd/dx (sin x) = cos x.' },
+      { cls: '11-12', subject: 'Maths', q: 'What is the value of ∫ 2x dx?', opts: ['x² + C', '2x² + C', 'x + C', 'x³/3 + C'], ans: 0, exp: 'Power rule: ∫ 2x dx = 2 · (x²/2) + C = x² + C.' },
+      { cls: '11-12', subject: 'Maths', q: 'What is the value of lim(x→0) [sin(x)/x]?', opts: ['0', '∞', '1', '-1'], ans: 2, exp: 'Standard trigonometric limit: lim(x→0) sin(x)/x = 1 (x in radians).' },
+      { cls: '11-12', subject: 'Maths', q: 'If matrix A has order 2×3 and B has order 3×4, what is the order of AB?', opts: ['3×3', '2×4', '4×2', 'Not possible'], ans: 1, exp: '(m×n) × (n×p) = (m×p), isliye AB ka order 2×4 hoga.' },
+      { cls: '11-12', subject: 'Biology', q: 'Which organelle contains its own DNA and is called semi-autonomous?', opts: ['Lysosome', 'Golgi body', 'Mitochondria', 'Vacuole'], ans: 2, exp: 'Mitochondria (aur chloroplasts) mein apna circular DNA aur ribosomes hote hain.' },
+      { cls: '11-12', subject: 'Biology', q: 'What is the full form of DNA?', opts: ['Deoxyribonucleic Acid', 'Diribonucleic Acid', 'Deoxyribose Nitrate Acid', 'Dynamic Nucleic Acid'], ans: 0, exp: 'DNA = Deoxyribonucleic Acid, jo genetic information store karta hai.' },
+      { cls: '11-12', subject: 'Biology', q: 'Which vitamin deficiency causes Scurvy?', opts: ['Vitamin A', 'Vitamin B1', 'Vitamin C', 'Vitamin D'], ans: 2, exp: 'Vitamin C (Ascorbic acid) ki kami se Scurvy disease hota hai.' },
+      { cls: '11-12', subject: 'Biology', q: 'What is the structural and functional unit of the human kidney?', opts: ['Neuron', 'Nephron', 'Alveolus', 'Villus'], ans: 1, exp: 'Kidney ki filtration unit Nephron hoti hai.' }
     ];
 
     // ---------- BUILT-IN AI DOUBT HELPER ----------
@@ -675,20 +921,28 @@
 
     // ---------- PROFILE MODAL ----------
     function syncProfileButtons() {
+      const isSenior = tempClass === '11' || tempClass === '12';
+      document.getElementById('streamSection').classList.toggle('hidden', !isSenior);
       document.querySelectorAll('.class-opt').forEach(b => {
         const active = b.dataset.class === tempClass;
-        b.className = `class-opt py-2 rounded-xl border text-sm font-semibold transition ${active ? 'bg-indigo-900 text-white border-indigo-900 shadow' : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'}`;
+        b.className = `class-opt py-2 rounded-xl border text-xs sm:text-sm font-semibold transition ${active ? 'bg-indigo-900 text-white border-indigo-900 shadow' : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'}`;
       });
       document.querySelectorAll('.board-opt').forEach(b => {
         const active = b.dataset.board === tempBoard;
         b.className = `board-opt py-2.5 rounded-xl border text-xs font-bold transition ${active ? 'bg-amber-600 text-white border-amber-600 shadow' : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'}`;
+      });
+      document.querySelectorAll('.stream-opt').forEach(b => {
+        const active = b.dataset.stream === tempStream;
+        b.className = `stream-opt py-2.5 rounded-xl border text-xs font-bold transition ${active ? 'bg-emerald-700 text-white border-emerald-700 shadow' : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'}`;
       });
     }
 
     function openProfileModal(isEdit = false) {
       tempClass = state.profile.cls;
       tempBoard = state.profile.board;
+      tempStream = state.profile.stream || 'PCM';
       document.getElementById('studentName').value = state.profile.name || '';
+      document.getElementById('studentSchool').value = state.profile.school || '';
       document.getElementById('cancelProfileBtn').classList.toggle('hidden', !isEdit);
       syncProfileButtons();
       const modal = document.getElementById('profileModal');
@@ -707,17 +961,42 @@
       const name = state.profile.name || 'Student';
       const cls = state.profile.cls;
       const board = state.profile.board;
-      document.getElementById('headerBadge').textContent = `Class ${cls} • ${board}`;
+      const isSenior = cls === '11' || cls === '12';
+      const streamTag = isSenior ? ` (${state.profile.stream || 'PCM'})` : '';
+      document.getElementById('headerBadge').textContent = `Class ${cls}${streamTag} • ${board}`;
       document.getElementById('heroStudentName').textContent = name;
-      document.getElementById('heroBoardPill').textContent = `${board} • Class ${cls} Free Hub`;
+      const schoolEl = document.getElementById('heroSchoolText');
+      if (state.profile.school) {
+        schoolEl.textContent = `🏫 ${state.profile.school}`;
+        schoolEl.classList.remove('hidden');
+      } else {
+        schoolEl.classList.add('hidden');
+      }
+      document.getElementById('heroBoardPill').textContent = `${board} • Class ${cls}${streamTag} Free Hub`;
       document.getElementById('homeDailyScore').textContent = state.dailyScore;
       document.getElementById('homeClassesCount').textContent = state.watchedIds.length;
       document.getElementById('homeStreak').textContent = `${state.streakDays} ${state.streakDays > 1 ? 'days' : 'day'}`;
 
-      const isBoardCls = cls === '9' || cls === '10';
-      document.getElementById('boardBannerLabel').textContent = isBoardCls ? `${board} Class ${cls} Board Zone` : `Class ${cls} Weekly Mock Zone`;
+      const isBoardCls = cls === '9' || cls === '10' || cls === '11' || cls === '12';
+      document.getElementById('boardBannerLabel').textContent = isBoardCls ? `${board} Class ${cls}${streamTag} Board Zone` : `Class ${cls} Weekly Mock Zone`;
 
-      const rec = LECTURE_CATALOG.slice(0, 3);
+      const homeChapters = [];
+      const clsDb = CHAPTER_DB[cls] || CHAPTER_DB['10'];
+      const prefSubjects = isSenior
+        ? ((state.profile.stream || 'PCM') === 'PCB' ? ['Physics', 'Chemistry', 'Biology'] : ['Physics', 'Chemistry', 'Maths'])
+        : ['Maths', 'Science', 'SST'];
+      for (const s of prefSubjects) {
+        const list = clsDb[s] || [];
+        const firstUnwatchedIdx = list.findIndex((ch, i) => !state.watchedIds.includes(`ch_${cls}_${s}_${i+1}`));
+        const pickIdx = firstUnwatchedIdx >= 0 ? firstUnwatchedIdx : 0;
+        if (list[pickIdx]) {
+          homeChapters.push({ id: `ch_${cls}_${s}_${pickIdx+1}`, subj: s, num: pickIdx + 1, name: list[pickIdx] });
+        }
+      }
+      document.getElementById('homeRecommendedList').innerHTML = homeChapters.map(c => createChapterCardHtml(c.subj, c.num, c.name)).join('');
+      if (window.lucide) lucide.createIcons();
+      return;
+      const rec = [];
       document.getElementById('homeRecommendedList').innerHTML = rec.map(l => createLectureCardHtml(l)).join('');
       if (window.lucide) lucide.createIcons();
     }
@@ -751,20 +1030,96 @@
       `;
     }
 
+    function getFilteredLecturesForProfile() {
+      const cls = state.profile.cls;
+      const isSenior = cls === '11' || cls === '12';
+      const st = state.profile.stream || 'PCM';
+      return LECTURE_CATALOG.filter(l => {
+        if (isSenior) {
+          if (l.levels && l.levels.includes(cls)) {
+            if (l.stream && l.stream !== st) return false;
+            return true;
+          }
+          return l.subject === 'English' || l.subject === 'Hindi';
+        } else {
+          return !l.levels;
+        }
+      });
+    }
+
+    function createChapterCardHtml(subj, chNum, chName) {
+      const cls = state.profile.cls;
+      const board = state.profile.board;
+      const cid = `ch_${cls}_${subj}_${chNum}`;
+      const watched = state.watchedIds.includes(cid);
+      const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(`Class ${cls} ${board} ${subj} Chapter ${chNum} ${chName} full chapter lecture`)}`;
+      return `
+        <div class="card-soft rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${watched ? 'bg-emerald-50/40 border-emerald-200' : ''}">
+          <div class="flex items-start gap-2.5 min-w-0 flex-1">
+            <div class="w-10 h-10 rounded-xl ${watched ? 'bg-emerald-600 text-white' : 'bg-indigo-100 text-indigo-900'} flex flex-col items-center justify-center shrink-0">
+              <span class="text-[9px] font-bold uppercase leading-none opacity-80">Ch</span>
+              <span class="text-sm font-extrabold leading-tight">${chNum}</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800">${escapeHtml(subj)}</span>
+                <span class="text-[10px] font-medium text-stone-500">Class ${cls} • ${board}</span>
+              </div>
+              <h4 class="text-xs sm:text-sm font-bold text-indigo-950 leading-snug">${escapeHtml(chName)}</h4>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 pl-12 sm:pl-0">
+            <button type="button" data-watch-id="${escapeHtml(cid)}" class="watch-toggle-btn px-3 py-1.5 rounded-xl text-[11px] font-bold border transition ${watched ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-white border-stone-300 text-stone-700 hover:bg-stone-50'}">
+              ${watched ? '✓ Done' : 'Mark Done'}
+            </button>
+            <a href="${url}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i> Watch
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
     function renderLectures() {
       const cls = state.profile.cls;
       const board = state.profile.board;
-      document.getElementById('lecturesSubtitle').textContent = `Best free YouTube lectures & top teachers curated for Class ${cls} (${board}).`;
-      const subjects = ['All', 'Maths', 'Science', 'SST', 'English', 'Hindi'];
+      const isSenior = cls === '11' || cls === '12';
+      const st = state.profile.stream || 'PCM';
+      document.getElementById('lecturesSubtitle').textContent = isSenior
+        ? `Class ${cls} ${st} (${board}) • Chapter 1 se sabhi chapters serial order mein + niche Maha Marathon.`
+        : `Class ${cls} (${board}) • Chapter 1 se sabhi chapters serial order mein + niche Maha Marathon.`;
+
+      const subjects = isSenior
+        ? (st === 'PCB' ? ['Physics', 'Chemistry', 'Biology', 'English', 'Hindi'] : ['Physics', 'Chemistry', 'Maths', 'English', 'Hindi'])
+        : ['Maths', 'Science', 'SST', 'English', 'Hindi'];
+
+      if (!subjects.includes(selectedSubjectFilter)) selectedSubjectFilter = subjects[0];
+
       document.getElementById('subjectFilterBar').innerHTML = subjects.map(s => {
         const active = s === selectedSubjectFilter;
-        return `<button type="button" data-subject-filter="${s}" class="subj-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${active ? 'bg-indigo-900 text-white border-indigo-900' : 'bg-white text-stone-600 border-stone-300 hover:bg-stone-50'}">${s}</button>`;
+        const count = ((CHAPTER_DB[cls] || {})[s] || []).length;
+        return `<button type="button" data-subject-filter="${s}" class="subj-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${active ? 'bg-indigo-900 text-white border-indigo-900' : 'bg-white text-stone-600 border-stone-300 hover:bg-stone-50'}">${s} <span class="opacity-70">(${count})</span></button>`;
       }).join('');
 
-      const filtered = selectedSubjectFilter === 'All'
-        ? LECTURE_CATALOG
-        : LECTURE_CATALOG.filter(l => l.subject === selectedSubjectFilter);
-      document.getElementById('lecturesList').innerHTML = filtered.map(createLectureCardHtml).join('');
+      // Render Chapter-wise List for active subject
+      const chapters = ((CHAPTER_DB[cls] || {})[selectedSubjectFilter] || []);
+      let doneCount = 0;
+      const chapterHtml = chapters.map((chName, idx) => {
+        const cid = `ch_${cls}_${selectedSubjectFilter}_${idx + 1}`;
+        if (state.watchedIds.includes(cid)) doneCount++;
+        return createChapterCardHtml(selectedSubjectFilter, idx + 1, chName);
+      }).join('');
+
+      const pct = chapters.length ? Math.round((doneCount / chapters.length) * 100) : 0;
+      document.getElementById('chapterProgressTitle').textContent = `Class ${cls} ${selectedSubjectFilter} — ${chapters.length} Chapters`;
+      document.getElementById('chapterProgressCount').textContent = `${doneCount} / ${chapters.length} Done (${pct}%)`;
+      document.getElementById('chapterProgressFill').style.width = `${pct}%`;
+      document.getElementById('chapterWiseList').innerHTML = chapterHtml;
+
+      // Render Full Syllabus Maha Marathons below
+      const base = getFilteredLecturesForProfile();
+      const marathons = base.filter(l => l.subject === selectedSubjectFilter);
+      document.getElementById('lecturesList').innerHTML = (marathons.length ? marathons : base.slice(0, 2)).map(createLectureCardHtml).join('');
       if (window.lucide) lucide.createIcons();
     }
 
@@ -774,8 +1129,18 @@
 
     function buildQuestionSet(subject, count) {
       const clsNum = Number(state.profile.cls);
-      const bucket = clsNum >= 9 ? '9-10' : '6-8';
-      let pool = QUESTION_BANK.filter(q => subject === 'Mixed' || q.subject === subject);
+      const isSenior = clsNum >= 11;
+      const bucket = isSenior ? '11-12' : (clsNum >= 9 ? '9-10' : '6-8');
+      const st = state.profile.stream || 'PCM';
+      let pool = QUESTION_BANK.filter(q => {
+        if (subject !== 'Mixed') return q.subject === subject;
+        if (isSenior) {
+          return st === 'PCB'
+            ? ['Physics', 'Chemistry', 'Biology', 'English'].includes(q.subject)
+            : ['Physics', 'Chemistry', 'Maths', 'English'].includes(q.subject);
+        }
+        return ['Maths', 'Science', 'SST', 'English'].includes(q.subject);
+      });
       // Prefer class-appropriate questions first
       pool = [
         ...pool.filter(q => q.cls === bucket || q.cls === '6-10'),
@@ -1021,7 +1386,11 @@
       document.getElementById('anTests').textContent = totalTests;
       document.getElementById('anAccuracy').textContent = `${avgAcc}%`;
 
-      const labels = ['Maths', 'Science', 'SST', 'English'];
+      const isSenior = state.profile.cls === '11' || state.profile.cls === '12';
+      const st = state.profile.stream || 'PCM';
+      const labels = isSenior
+        ? (st === 'PCB' ? ['Physics', 'Chemistry', 'Biology', 'English'] : ['Physics', 'Chemistry', 'Maths', 'English'])
+        : ['Maths', 'Science', 'SST', 'English'];
       const values = labels.map(lbl => {
         const s = state.subjectStats[lbl] || { right: 0, total: 0 };
         return s.total > 0 ? Math.round((s.right / s.total) * 100) : 0;
@@ -1075,6 +1444,12 @@
         syncProfileButtons();
         return;
       }
+      const streamBtn = e.target.closest('.stream-opt');
+      if (streamBtn) {
+        tempStream = streamBtn.dataset.stream;
+        syncProfileButtons();
+        return;
+      }
       const filterBtn = e.target.closest('[data-subject-filter]');
       if (filterBtn) {
         selectedSubjectFilter = filterBtn.dataset.subjectFilter;
@@ -1116,12 +1491,14 @@
       e.preventDefault();
       const nameVal = document.getElementById('studentName').value.trim();
       if (!nameVal) return;
-      state.profile = { name: nameVal, cls: tempClass, board: tempBoard, setupDone: true };
+      const schoolVal = document.getElementById('studentSchool').value.trim();
+      state.profile = { name: nameVal, school: schoolVal, cls: tempClass, board: tempBoard, stream: tempStream, setupDone: true };
       saveState();
       closeProfileModal();
       renderHome();
       if (currentView === 'lectures') renderLectures();
-      showToast(`Welcome ${nameVal}! Class ${tempClass} • ${tempBoard}`);
+      if (currentView === 'analytics') renderAnalytics();
+      showToast(`Welcome ${nameVal}! Class ${tempClass}${(tempClass === '11' || tempClass === '12') ? ' ' + tempStream : ''} • ${tempBoard}`);
     });
 
     document.getElementById('ytSearchForm').addEventListener('submit', (e) => {
@@ -1210,6 +1587,9 @@
       state.dailyScore = 0;
       state.subjectStats = {
         Maths: { right: 0, total: 0 },
+        Physics: { right: 0, total: 0 },
+        Chemistry: { right: 0, total: 0 },
+        Biology: { right: 0, total: 0 },
         Science: { right: 0, total: 0 },
         SST: { right: 0, total: 0 },
         English: { right: 0, total: 0 }

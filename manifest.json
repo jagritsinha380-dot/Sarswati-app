@@ -1,7 +1,7 @@
 {
   "name": "Saraswati: Goddess of Education",
   "short_name": "Saraswati",
-  "description": "Free learning app for Class 6-10 CBSE, UP Board & ICSE students with top YouTube lectures, mock tests, AI doubt solver and analytics.",
+  "description": "Free learning app for Class 6-12 (PCM/PCB) CBSE, UP Board & ICSE students. Made by Ansh Kumar Sinha.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#faf9f5",
