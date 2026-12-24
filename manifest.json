@@ -1,18 +1,35 @@
 {
   "name": "Saraswati: Goddess of Education",
   "short_name": "Saraswati",
-  "description": "Free learning app for Class 6-12 (PCM/PCB) CBSE, UP Board & ICSE. Made by Ansh Kumar Sinha.",
+  "description": "Free NCERT Class 6-12 Lectures, UP Board 10-Year PYQ Vault, Anti-Cheat Mock Tests & Live AI Tutor by Ansh Kumar Sinha.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0b1120",
-  "theme_color": "#0b1120",
   "orientation": "portrait",
+  "background_color": "#0b1120",
+  "theme_color": "#15327a",
   "icons": [
     {
-      "src": "saraswati_icon.png",
+      "src": "./saraswati_icon_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./saraswati_icon_512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./saraswati_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./saraswati_icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ]
 }
