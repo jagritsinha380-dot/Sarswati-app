@@ -216,6 +216,38 @@
       padding: 10px;
     }
 
+  
+    /* === SARASWATI v11 LIVE AI CO-PILOT, FLASHCARDS & ANTI-CHEAT === */
+    .live-copilot-box {
+      background: linear-gradient(180deg, #0b1120 0%, #111827 100%);
+      border: 1px solid rgba(251,191,36,0.35);
+      border-radius: 18px;
+      color: #f8fafc;
+    }
+    .copilot-msg-user {
+      background: #2563eb;
+      color: #fff;
+      border-radius: 14px 14px 4px 14px;
+    }
+    .copilot-msg-ai {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #e2e8f0;
+      border-radius: 14px 14px 14px 4px;
+    }
+    .formula-card-box {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-radius: 14px;
+      color: #0f172a;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .anticheat-banner {
+      background: linear-gradient(90deg, #7f1d1d 0%, #991b1b 100%);
+      color: #fef2f2;
+      border: 1px solid #ef4444;
+    }
+
   </style>
 </head>
 <body class="min-h-screen antialiased">
@@ -547,6 +579,47 @@
         <div id="upcomingEventsList" class="space-y-2"></div>
       </div>
 
+      
+      <!-- Subjects Progress Bar List (v11 PW-Style Clean UI) -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold text-slate-900">Subjects Progress</h2>
+          <button type="button" data-nav="lectures" class="text-xs font-bold text-blue-700 hover:underline">Open All</button>
+        </div>
+        <div id="subjectsProgressList" class="space-y-2"></div>
+      </div>
+
+      <!-- My Study Zone 3x2 Grid (v11) -->
+      <div class="space-y-2.5">
+        <h2 class="text-base font-extrabold text-slate-900">My Study Zone</h2>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-nav="lectures" class="pw-tile !py-3">
+            <i data-lucide="monitor-play" class="w-5 h-5 text-blue-700 mb-1.5"></i>
+            <span class="text-[11px] font-bold text-slate-800">My Batches</span>
+          </button>
+          <button type="button" data-nav="lectures" class="pw-tile !py-3">
+            <i data-lucide="bookmark-check" class="w-5 h-5 text-indigo-700 mb-1.5"></i>
+            <span class="text-[11px] font-bold text-slate-800">Saved Videos</span>
+          </button>
+          <button type="button" id="openFlashcardsBtn" class="pw-tile !py-3">
+            <i data-lucide="flask-conical" class="w-5 h-5 text-emerald-700 mb-1.5"></i>
+            <span class="text-[11px] font-bold text-slate-800">Concept Lab</span>
+          </button>
+          <button type="button" data-nav="doubt" class="pw-tile !py-3">
+            <i data-lucide="bot-message-square" class="w-5 h-5 text-amber-600 mb-1.5"></i>
+            <span class="text-[11px] font-bold text-slate-800">Veda AI</span>
+          </button>
+          <button type="button" data-nav="analytics" class="pw-tile !py-3">
+            <i data-lucide="layout-grid" class="w-5 h-5 text-purple-700 mb-1.5"></i>
+            <span class="text-[11px] font-bold text-slate-800">Dashboard</span>
+          </button>
+          <button type="button" id="openBooksZoneBtn" class="pw-tile !py-3">
+            <i data-lucide="book-marked" class="w-5 h-5 text-rose-600 mb-1.5"></i>
+            <span class="text-[11px] font-bold text-slate-800">Formula Lab</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Board Special Banner -->
       <div id="boardSpecialCard" class="card-soft rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-amber-50 to-orange-50 border-amber-200">
         <div>
@@ -649,7 +722,39 @@
               </button>
               <button type="button" id="saveInAppYtBtn" class="px-3 py-1 rounded-lg bg-indigo-900 text-white text-[11px] font-bold hover:bg-indigo-800">+ Save Video</button>
             </div>
+          
+        <!-- Live Video AI Co-Pilot Chatbot (v11) -->
+        <div id="liveVideoCopilot" class="live-copilot-box p-3 space-y-2.5 mt-2 shadow-lg">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot-pulse shrink-0"></span>
+              <div class="min-w-0">
+                <div class="text-[11px] font-extrabold text-amber-300 leading-tight">Saraswati Live AI • Watching With You</div>
+                <div id="copilotVideoTitle" class="text-[10px] text-slate-300 truncate">Bina class chhode scene-wise doubt puchhein</div>
+              </div>
+            </div>
+            <input id="copilotTimestamp" type="text" maxlength="10" placeholder="e.g. 12:30" class="w-20 px-2 py-1 rounded-lg bg-white/10 border border-white/20 text-[10.5px] font-bold text-amber-200 placeholder-slate-400 text-center focus:outline-none focus:ring-1 focus:ring-amber-400" title="Video timestamp (MM:SS)" />
           </div>
+
+          <div class="flex gap-1.5 overflow-x-auto pb-0.5">
+            <button type="button" data-copilot-chip="Is scene ko easy Hindi mein samjha do" class="shrink-0 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-slate-100 transition">Explain this scene</button>
+            <button type="button" data-copilot-chip="Is topic ka main formula kya hai?" class="shrink-0 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-slate-100 transition">Key Formula</button>
+            <button type="button" data-copilot-chip="Ek simple solved example do" class="shrink-0 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-slate-100 transition">1 Example</button>
+            <button type="button" data-copilot-chip="3-line revision notes bana do" class="shrink-0 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-slate-100 transition">3-Line Note</button>
+          </div>
+
+          <div id="copilotChatLog" class="max-h-40 overflow-y-auto space-y-2 pr-1 text-[11.5px] leading-relaxed">
+            <div class="copilot-msg-ai p-2.5">
+              Namaste! Main aapke saath is class mein hoon. Upar timestamp (jaise <strong>12:30</strong>) daalkar ya seedha koi bhi sawal puchhein — jawab yahin live class ke neeche milega bina video band kiye.
+            </div>
+          </div>
+
+          <form id="copilotForm" class="flex gap-1.5">
+            <input id="copilotInput" type="text" placeholder="Is lecture mein koi doubt hai? Yahan likhein..." class="flex-1 px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-amber-400" />
+            <button type="submit" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shrink-0 transition">Ask</button>
+          </form>
+        </div>
+      </div>
         </div>
         <div id="savedVideosBar" class="hidden pt-1 space-y-1.5">
           <div class="text-[10px] font-bold uppercase tracking-wide text-stone-500">Saved In-App Videos</div>
@@ -748,6 +853,11 @@
 
     <!-- VIEW: MOCK TESTS -->
     <section id="view-tests" class="hidden space-y-4 animate-fade">
+      <div id="antiCheatBanner" class="hidden anticheat-banner rounded-2xl p-3 flex items-center gap-2.5 text-xs font-bold shadow-md">
+        <i data-lucide="shield-alert" class="w-5 h-5 text-amber-300 shrink-0"></i>
+        <span><strong>Strict Exam Lock ON:</strong> Test ke dauran app minimize, tab switch ya leave karne par exam <strong>wahin auto-submit</strong> ho jayega aur sirf ab tak ke marks judenge!</span>
+      </div>
+
       <div id="testSetupView" class="space-y-4">
         <div>
           <h2 class="text-lg font-extrabold text-indigo-950">Mock Test & Pre-Board Center</h2>
@@ -3167,6 +3277,198 @@ Made by Ansh Kumar Sinha`;
       syncV10Header();
       renderUpcomingEvents();
 
+  
+      // === SARASWATI v11: LIVE AI CO-PILOT, FLASHCARDS, SUBJECT PROGRESS & ANTI-CHEAT ===
+      let isTestExamLocked = false;
+
+      // Wrap startTest to engage strict Anti-Cheat Exam Lock
+      const _origStartTestV10 = typeof startTest === 'function' ? startTest : null;
+      if (_origStartTestV10) {
+        startTest = function(mode, subject, count, customMinutes) {
+          _origStartTestV10(mode, subject, count, customMinutes);
+          isTestExamLocked = true;
+          document.getElementById('antiCheatBanner')?.classList.remove('hidden');
+          showToast('Strict Anti-Cheat ON: Leave karne par exam auto-submit hoga!');
+        };
+      }
+
+      // Wrap finishTest to clear lock & record reason
+      const _origFinishTestV10 = typeof finishTest === 'function' ? finishTest : null;
+      if (_origFinishTestV10) {
+        finishTest = function(endReason) {
+          const wasCheat = endReason === 'anti_cheat';
+          isTestExamLocked = false;
+          document.getElementById('antiCheatBanner')?.classList.add('hidden');
+          _origFinishTestV10();
+          if (wasCheat && state.testHistory && state.testHistory[0]) {
+            const latest = state.testHistory[0];
+            latest.title = '🚫 [Auto-Submit • Left Exam] ' + latest.title;
+            saveState();
+            if (typeof renderTestHistory === 'function') renderTestHistory();
+            const sc = document.getElementById('antiCheatScoreText');
+            if (sc) sc.textContent = `Locked Score: ${latest.score}/${latest.total} (${latest.pct}%)`;
+            openSimpleModal('antiCheatEndedModal');
+          }
+        };
+      }
+
+      // Trigger immediate auto-submit on tab switch / app minimize during active test
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && isTestExamLocked && typeof activeQuiz !== 'undefined' && activeQuiz && activeQuiz.questions?.length) {
+          finishTest('anti_cheat');
+        }
+      });
+
+      // Live Video AI Co-Pilot Chatbot logic
+      let activeVideoTitleForAi = 'Current Lecture';
+      const _origOpenInAppYt = typeof openInAppYt === 'function' ? openInAppYt : null;
+      if (_origOpenInAppYt) {
+        openInAppYt = function(urlOrId, label) {
+          activeVideoTitleForAi = label || 'Live Class Lecture';
+          const tv = document.getElementById('copilotVideoTitle');
+          if (tv) tv.textContent = 'Watching: ' + activeVideoTitleForAi;
+          return _origOpenInAppYt(urlOrId, label);
+        };
+      }
+
+      function appendCopilotMsg(role, text) {
+        const log = document.getElementById('copilotChatLog');
+        if (!log) return;
+        const div = document.createElement('div');
+        div.className = (role === 'user' ? 'copilot-msg-user ml-8' : 'copilot-msg-ai mr-4') + ' p-2.5';
+        div.innerHTML = role === 'user' ? escapeHtml(text) : (typeof formatSimpleMarkdown === 'function' ? formatSimpleMarkdown(text) : escapeHtml(text));
+        log.appendChild(div);
+        log.scrollTop = log.scrollHeight;
+      }
+
+      async function askLiveVideoAi(question) {
+        const ts = (document.getElementById('copilotTimestamp')?.value || '').trim();
+        const statusLabel = document.getElementById('inAppYtStatus')?.textContent || activeVideoTitleForAi;
+        const userDisplay = (ts ? `[${ts}] ` : '') + question;
+        appendCopilotMsg('user', userDisplay);
+
+        const gKey = (typeof state !== 'undefined' && state.geminiKey) ? state.geminiKey : localStorage.getItem('saraswati_gemini_key') || '';
+        const promptCtx = `You are Saraswati Live AI Tutor sitting right next to a student watching a YouTube lecture titled "${statusLabel}"${ts ? ' at timestamp ' + ts : ''}. Give a short, super clear Hinglish explanation (max 5 lines, with formula/example if needed) so they don't leave the class. Student question: ${question}`;
+
+        if (gKey && gKey.startsWith('AIza')) {
+          try {
+            appendCopilotMsg('ai', 'Soch raha hoon...');
+            const log = document.getElementById('copilotChatLog');
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(gKey)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contents: [{ parts: [{ text: promptCtx }] }] })
+            });
+            const data = await res.json();
+            const ans = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Sorry, is scene ka live answer abhi nahi mila.';
+            if (log.lastChild) log.removeChild(log.lastChild);
+            appendCopilotMsg('ai', ans);
+            return;
+          } catch (e) {
+            // Fall through to offline helper
+          }
+        }
+        // Smart offline scene-wise fallback
+        const offline = (typeof getBuiltInAnswer === 'function')
+          ? getBuiltInAnswer(question + ' ' + statusLabel)
+          : `**${ts ? 'Scene ' + ts + ' • ' : ''}${statusLabel}:** Concept ko 2 steps mein samjhein — (1) Diye gaye values note karein, (2) Chapter ka main formula lagakar step-by-step solve karein. *(Exact live AI response ke liye Menu → YouTube & AI Keys mein free Gemini API key add karein.)*`;
+        appendCopilotMsg('ai', (ts ? `⏱ **${ts}** — ` : '') + offline);
+      }
+
+      document.getElementById('copilotForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('copilotInput');
+        const q = (inp?.value || '').trim();
+        if (!q) return;
+        inp.value = '';
+        askLiveVideoAi(q);
+      });
+      document.querySelectorAll('[data-copilot-chip]').forEach(btn => {
+        btn.addEventListener('click', () => askLiveVideoAi(btn.dataset.copilotChip));
+      });
+
+      // Subjects Progress List (PW-style clean percentage bars)
+      function renderSubjectsProgress() {
+        const box = document.getElementById('subjectsProgressList');
+        if (!box) return;
+        const isBio = (typeof state !== 'undefined' && state.profile?.stream === 'PCB');
+        const done = (typeof state !== 'undefined' && Array.isArray(state.completedLectures)) ? state.completedLectures.length : 0;
+        const subs = [
+          { code: 'Ph', bg: 'bg-blue-50 text-blue-700', name: 'Physics', pct: Math.min(100, 12 + done * 7), query: 'Physics full chapter long lecture' },
+          { code: 'Ch', bg: 'bg-purple-50 text-purple-700', name: 'Chemistry (Physical & Organic)', pct: Math.min(100, 8 + done * 5), query: 'Chemistry full chapter long lecture' },
+          { code: isBio ? 'Bi' : 'Ma', bg: 'bg-emerald-50 text-emerald-700', name: isBio ? 'Biology' : 'Mathematics', pct: Math.min(100, 15 + done * 6), query: (isBio ? 'Biology' : 'Maths') + ' full chapter long lecture' }
+        ];
+        box.innerHTML = subs.map(s => `
+          <button type="button" data-sub-q="${s.query}" class="w-full card-soft rounded-2xl p-3 flex items-center justify-between gap-3 text-left hover:border-blue-300 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl ${s.bg} flex items-center justify-center text-sm font-black shrink-0">${s.code}</div>
+              <div class="min-w-0">
+                <div class="text-sm font-extrabold text-slate-900 truncate">${s.name}</div>
+                <div class="text-[10.5px] text-slate-500">Chapter-wise • DPP + Mock Ready</div>
+              </div>
+            </div>
+            <div class="w-20 shrink-0 text-right">
+              <div class="text-[11px] font-extrabold text-slate-700">${s.pct}%</div>
+              <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-0.5">
+                <div class="h-full bg-emerald-500 rounded-full" style="width:${s.pct}%"></div>
+              </div>
+            </div>
+          </button>
+        `).join('');
+        box.querySelectorAll('[data-sub-q]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const cls = (typeof state !== 'undefined' && state.profile?.classLevel) ? state.profile.classLevel : '10';
+            if (typeof fetchAndShow10LongLectures === 'function') fetchAndShow10LongLectures('Class ' + cls + ' ' + btn.dataset.subQ, btn.querySelector('.text-sm')?.textContent || 'Lectures');
+            else switchView('lectures');
+          });
+        });
+      }
+
+      // Interactive Concept Lab Flashcards
+      const CONCEPT_CARDS = [
+        { title: 'Why Study Position of a Point?', desc: 'Coordinate geometry mein jaldi check karna ki point (x₁, y₁) line ke upar hai ya neeche — exam mein time bachata hai.', formula: 'E = ax₁ + by₁ + c\nE / b > 0  ⇒  Above line\nE / b < 0  ⇒  Below line', example: 'Line 2x − 3y + 7 = 0, Point (1, 2): E = 3, b = −3 ⇒ E/b = −1 (Below).', ts: '05:30', query: 'Straight Lines Class 11 full chapter one shot' },
+        { title: 'Newton’s Second Law (F = ma)', desc: 'Force directly proportional hota hai rate of change of linear momentum ke.', formula: 'F_net = m · a  =  dp / dt', example: '5 kg block ko 2 m/s² se accelerate karne ke liye F = 5 × 2 = 10 N.', ts: '11:20', query: 'Laws of Motion Physics full chapter long lecture' },
+        { title: 'Ohm’s Law & Electric Power', desc: 'Constant temperature par current (I) voltage (V) ke directly proportional hota hai.', formula: 'V = I · R   |   P = V · I = I²R = V² / R', example: '220 V par 2 A current ⇒ R = 110 Ω, P = 440 W.', ts: '08:45', query: 'Electricity Class 10 full chapter one shot' },
+        { title: 'Mole Concept Quick Formula', desc: 'Chemistry numericals ka sabse golden shortcut — sab kuch moles mein badlo!', formula: 'n = Given Mass / Molar Mass = V(STP) / 22.4 L = N / Nₐ', example: '36 g water (H₂O, M=18) ⇒ n = 36 / 18 = 2 moles.', ts: '14:10', query: 'Mole Concept Chemistry full chapter one shot' },
+        { title: 'Trigonometric Identities', desc: 'Board aur JEE dono ke liye 3 master identities jo har derivation mein lagti hain.', formula: 'sin²θ + cos²θ = 1\n1 + tan²θ = sec²θ\n1 + cot²θ = cosec²θ', example: 'Agar sinθ = 3/5, to cosθ = 4/5 (Pythagoras triplet 3-4-5).', ts: '06:15', query: 'Trigonometry full chapter one shot long lecture' },
+        { title: 'Mendel’s Dihybrid Cross Ratio', desc: 'Two independent traits ke F₂ generation mein standard phenotypic ratio yaad rakhein.', formula: 'Phenotypic Ratio = 9 : 3 : 3 : 1', example: 'Round Yellow (9), Round Green (3), Wrinkled Yellow (3), Wrinkled Green (1).', ts: '19:40', query: 'Heredity Principles of Inheritance Biology one shot' }
+      ];
+      let fcIdx = 0;
+
+      function renderConceptCard() {
+        const c = CONCEPT_CARDS[fcIdx];
+        document.getElementById('fcCounter').textContent = `${fcIdx + 1} / ${CONCEPT_CARDS.length}`;
+        document.getElementById('fcProgressBar').style.width = `${Math.round(((fcIdx + 1) / CONCEPT_CARDS.length) * 100)}%`;
+        document.getElementById('fcBody').innerHTML = `
+          <h3 class="text-lg font-extrabold text-slate-900 leading-snug">${escapeHtml(c.title)}</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(c.desc)}</p>
+          <div class="formula-card-box p-4 text-xs font-bold whitespace-pre-line leading-relaxed">${escapeHtml(c.formula)}</div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+            <strong class="text-slate-900">Quick Example:</strong> ${escapeHtml(c.example)}
+          </div>
+          <div class="text-[11px] text-slate-500 font-semibold flex items-center gap-1.5 pt-1">
+            <span>▶ Source Video Timestamp:</span>
+            <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-800 font-bold">${escapeHtml(c.ts)}</span>
+          </div>
+        `;
+      }
+
+      document.getElementById('openFlashcardsBtn')?.addEventListener('click', () => { renderConceptCard(); openSimpleModal('flashcardsModal'); });
+      document.getElementById('openBooksZoneBtn')?.addEventListener('click', () => openSimpleModal('booksModal'));
+      document.getElementById('fcPrevBtn')?.addEventListener('click', () => { fcIdx = (fcIdx - 1 + CONCEPT_CARDS.length) % CONCEPT_CARDS.length; renderConceptCard(); });
+      document.getElementById('fcNextBtn')?.addEventListener('click', () => {
+        fcIdx = (fcIdx + 1) % CONCEPT_CARDS.length;
+        renderConceptCard();
+        const d = getV10Data(); d.xp += 10; saveV10Data(d); syncV10Header();
+      });
+      document.getElementById('fcSourceVidBtn')?.addEventListener('click', () => {
+        const c = CONCEPT_CARDS[fcIdx];
+        closeSimpleModal('flashcardsModal');
+        if (typeof fetchAndShow10LongLectures === 'function') fetchAndShow10LongLectures(c.query, c.title);
+      });
+
+      renderSubjectsProgress();
+
   </script>
 
   <!-- Floating AI Guru Bubble -->
@@ -3355,6 +3657,49 @@ Made by Ansh Kumar Sinha`;
           <div id="meterXp" class="font-extrabold text-blue-600 text-sm">120 XP</div>
         </div>
       </div>
+    </div>
+  </div>
+
+
+  <!-- Concept Lab / Interactive Revision Flashcards Modal (v11) -->
+  <div id="flashcardsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3">
+    <div class="w-full max-w-md bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh] animate-fade">
+      <div class="px-4 pt-3 pb-2 border-b border-slate-100">
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" data-close-modal="flashcardsModal" class="p-1.5 rounded-lg hover:bg-slate-100"><i data-lucide="chevron-left" class="w-5 h-5 text-slate-700"></i></button>
+          <div class="text-center min-w-0">
+            <div id="fcHeaderTitle" class="text-xs font-extrabold text-slate-900 truncate">Concept Flashcards</div>
+            <div id="fcCounter" class="text-[10.5px] font-bold text-slate-500">1 / 6</div>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">+10 XP</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-2">
+          <div id="fcProgressBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 16%"></div>
+        </div>
+      </div>
+
+      <div id="fcBody" class="p-5 flex-1 overflow-y-auto space-y-3"></div>
+
+      <div class="p-3.5 border-t border-slate-100 flex items-center justify-between gap-2 bg-slate-50">
+        <button type="button" id="fcPrevBtn" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">← Prev</button>
+        <button type="button" id="fcSourceVidBtn" class="px-3 py-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-800 hover:bg-indigo-100">▶ Source Video</button>
+        <button type="button" id="fcNextBtn" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Anti-Cheat Auto-Submit Modal (v11) -->
+  <div id="antiCheatEndedModal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl p-6 shadow-2xl text-center border-2 border-rose-500 animate-fade">
+      <div class="w-16 h-16 mx-auto rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-3">
+        <i data-lucide="shield-x" class="w-8 h-8"></i>
+      </div>
+      <h3 class="text-lg font-black text-rose-700">Exam Auto-Submitted!</h3>
+      <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+        Test ke dauran aapne <strong>app / tab chhoda</strong> tha. Anti-cheat rule ke tahat exam wahin rok diya gaya hai aur <strong>sirf ab tak ke solved questions ke marks</strong> jode gaye hain.
+      </p>
+      <div id="antiCheatScoreText" class="my-4 p-3 rounded-2xl bg-rose-50 border border-rose-200 text-sm font-extrabold text-rose-900">Score Locked</div>
+      <button type="button" data-close-modal="antiCheatEndedModal" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">View Result & Galti Diary</button>
     </div>
   </div>
 

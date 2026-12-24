@@ -1,14 +1,11 @@
-# Saraswati: Goddess of Education (v10 Flagship)
+# Saraswati: Goddess of Education (v11 Flagship)
 Made by **Ansh Kumar Sinha** (© 2026)
 
-## New in v10
-- Gamified Top Header: Hamburger Drawer, Daily Reward Gift (+50 XP), Study Streak Flame, XP Hexagon Counter, Notification Bell
-- Your Batch Selector Strip (Switch between all 6 original Saraswati batches)
-- 4x2 Quick Feature Grid: All Classes, All Tests, My Doubts, Digital Books (NEW), Community, CatchUp (TRY FREE), Veda AI, Prep Meter + Show More
-- RESTART Backlog-to-Topper 100% Free Kit Banner
-- Upcoming Events (4) with LIVE pulsing badge linking directly to long chapter lectures
-- Floating AI Guru Emblem & Slide-out Menu Drawer
+## New in v11
+- **Live Video AI Co-Pilot Chatbot** right below the YouTube player (ask scene/timestamp doubts like `12:30` without leaving the class!)
+- **Strict Anti-Cheat Exam Lock Mode** (leaving app/tab during a test immediately auto-submits and locks the score up to that point!)
+- **Concept Lab Interactive Flashcards** (swipeable revision cards with formula highlights, examples, green progress bar & Source Video timestamp jump!)
+- **Subjects Progress Bars** & **My Study Zone 3×2 Grid** (100% original Saraswati branding, zero copyright)
 
 ## Deploy on GitHub Pages
-Upload all 5 files (`index.html`, `manifest.json`, `sw.js`, `saraswati_icon.png`, `README.md`) to your `Sarswati-app` repo via **+ → Upload files → Commit changes**.
-Live URL: https://jagritsinha380-dot.github.io/Sarswati-app/
+Extract `saraswati_app_package_v11.zip` and upload the 5 files to `jagritsinha380-dot/Sarswati-app` via **+ → Upload files → Commit changes**.
